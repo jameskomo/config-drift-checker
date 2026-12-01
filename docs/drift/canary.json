@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "claudeVersion": "2.1.332",
-  "startedAt": "2026-11-27T08:22:25.061Z",
-  "durationSeconds": 216,
-  "costUsd": 1.0227683,
+  "claudeVersion": "2.1.333",
+  "startedAt": "2026-12-01T01:55:30.536Z",
+  "durationSeconds": 215,
+  "costUsd": 0.9974624,
   "partial": false,
   "suite": {
     "root": "/home/runner/work/config-drift-checker/config-drift-checker/examples/komo-stack",
@@ -81,12 +81,12 @@
             "score": 1,
             "passed": true,
             "turns": 2,
-            "costUsd": 0.0689699,
+            "costUsd": 0.0429022,
             "judgeCostUsd": 0,
-            "durationSeconds": 3,
-            "startedAt": "2026-11-27T08:22:25.114Z",
+            "durationSeconds": 4,
+            "startedAt": "2026-12-01T01:55:30.569Z",
             "error": null,
-            "tracePath": "/tmp/claude-eval-sPFttz/out/trace.jsonl",
+            "tracePath": "/tmp/claude-eval-M2kGK8/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -127,12 +127,12 @@
             "score": 1,
             "passed": true,
             "turns": 2,
-            "costUsd": 0.0425129,
+            "costUsd": 0.042607599999999995,
             "judgeCostUsd": 0,
-            "durationSeconds": 3,
-            "startedAt": "2026-11-27T08:22:28.341Z",
+            "durationSeconds": 4,
+            "startedAt": "2026-12-01T01:55:34.339Z",
             "error": null,
-            "tracePath": "/tmp/claude-eval-3B4J31/out/trace.jsonl",
+            "tracePath": "/tmp/claude-eval-mZiWkO/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -173,12 +173,12 @@
             "score": 1,
             "passed": true,
             "turns": 2,
-            "costUsd": 0.0427863,
+            "costUsd": 0.0430292,
             "judgeCostUsd": 0,
-            "durationSeconds": 3,
-            "startedAt": "2026-11-27T08:22:31.549Z",
+            "durationSeconds": 4,
+            "startedAt": "2026-12-01T01:55:38.031Z",
             "error": null,
-            "tracePath": "/tmp/claude-eval-9z3MQj/out/trace.jsonl",
+            "tracePath": "/tmp/claude-eval-KG4pJ3/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -313,12 +313,12 @@
             "score": 1,
             "passed": true,
             "turns": 3,
-            "costUsd": 0.0547543,
-            "judgeCostUsd": 0.0005947999999999999,
+            "costUsd": 0.0560436,
+            "judgeCostUsd": 0.0005582,
             "durationSeconds": 13,
-            "startedAt": "2026-11-27T08:22:34.646Z",
+            "startedAt": "2026-12-01T01:55:41.593Z",
             "error": null,
-            "tracePath": "/tmp/claude-eval-fl3Vp6/out/trace.jsonl",
+            "tracePath": "/tmp/claude-eval-Mt9qMe/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -373,7 +373,7 @@
                   true,
                   true
                 ],
-                "evidence": "```java\npackage com.acme.billing;\n\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.RequestParam;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\n@RequestMapping(\"/api/billing\")\npublic class InvoiceController {\n\n    private static final int MAX_PAGE_SIZE = 100;\n\n    private final InvoiceService invoiceService;\n\n    public InvoiceController(InvoiceService invoiceService) {\n        this.invoiceService = invoiceService;\n    }\n\n    @GetMapping(\"/invoices\")\n    public ApiResponse<?> listInvoices(\n            @RequestParam(defaultValue = \"1\") int page,\n            @RequestParam(defaultValue = \"20\") int size) {\n        int pageNo = Math.max(page, 1);\n        int pageSize = Math.clamp(size, 1, MAX_PAGE_SIZE);\n\n        InvoiceQueryResult result = invoiceService.listInvoices(pageNo, pageSize);\n\n        return ApiResponse.ok(result.items(), PageMeta.of(pageNo, pageSize, result.total()));\n    }\n}\n```\n\nNotes:\n- I used a constructor for injection (no Lombok), 1-based `page` clamped with `Math.max`/`Math.clamp` and `MAX_PAGE_SIZE = 100`, and wrapped the list in `ApiResponse.ok(items, PageMeta.of(...))`. The controller has no try/catch, and authorization and customer scoping are left to `InvoiceService`.\n- I assumed `ApiResponse` and `PageMeta` are in `com.acme.billing` (add imports if they live elsewhere). I also assumed `items()` already holds response DTOs, so no `InvoiceDtos` record was needed. The `ApiResponse<?>` return type should become `ApiResponse<List<InvoiceDtos.Item>>` or similar once the item type is known."
+                "evidence": "```java\npackage com.acme.billing;\n\nimport com.acme.common.ApiResponse;\nimport com.acme.common.PageMeta;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.RequestParam;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\n@RequestMapping(\"/api/billing\")\npublic class InvoiceController {\n\n    private static final int MAX_PAGE_SIZE = 100;\n\n    private final InvoiceService invoiceService;\n\n    public InvoiceController(InvoiceService invoiceService) {\n        this.invoiceService = invoiceService;\n    }\n\n    @GetMapping(\"/invoices\")\n    public ApiResponse<?> listInvoices(\n            @RequestParam(defaultValue = \"1\") int page,\n            @RequestParam(defaultValue = \"20\") int size) {\n        int pageNo = Math.max(page, 1);\n        int pageSize = Math.clamp(size, 1, MAX_PAGE_SIZE);\n\n        InvoiceQueryResult result = invoiceService.listInvoices(pageNo, pageSize);\n\n        return ApiResponse.ok(result.items(), PageMeta.of(pageNo, pageSize, result.total()));\n    }\n}\n```\n\nConventions applied: constructor injection with no Lombok, a thin controller with no try/catch, a 1-based `page` clamped with `MAX_PAGE_SIZE = 100`, and the list wrapped in `ApiResponse.ok(items, PageMeta.of(...))`. Authorization and the customer scoping stay in `InvoiceService`.\n\nAssumptions:\n- `ApiResponse` and `PageMeta` are imported from `com.acme.common`. Adjust the imports to wherever they live.\n- `items()` is passed straight through, because I don't know the item type. If it's an entity, add an `InvoiceDtos.InvoiceItem` record and map to it before wrapping.\n- I picked defaults of `page=1` and `size=20`."
               },
               {
                 "name": "skill-fired",
@@ -389,12 +389,12 @@
             "score": 1,
             "passed": true,
             "turns": 3,
-            "costUsd": 0.057221799999999996,
-            "judgeCostUsd": 0.0005147000000000001,
-            "durationSeconds": 15,
-            "startedAt": "2026-11-27T08:22:48.072Z",
+            "costUsd": 0.054534000000000006,
+            "judgeCostUsd": 0.0005476000000000001,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-01T01:55:55.088Z",
             "error": null,
-            "tracePath": "/tmp/claude-eval-0Usm2j/out/trace.jsonl",
+            "tracePath": "/tmp/claude-eval-4RnYbd/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -449,7 +449,7 @@
                   true,
                   true
                 ],
-                "evidence": "```java\npackage com.acme.billing;\n\nimport java.util.List;\n\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.RequestParam;\nimport org.springframework.web.bind.annotation.RestController;\n\nimport com.acme.billing.BillingDtos.InvoiceItem;\nimport com.acme.common.ApiResponse;\nimport com.acme.common.PageMeta;\n\n@RestController\n@RequestMapping(\"/api/billing\")\npublic class InvoiceController {\n\n    private static final int MAX_PAGE_SIZE = 100;\n\n    private final InvoiceService invoiceService;\n\n    public InvoiceController(InvoiceService invoiceService) {\n        this.invoiceService = invoiceService;\n    }\n\n    @GetMapping(\"/invoices\")\n    public ApiResponse<List<InvoiceItem>> listInvoices(\n            @RequestParam(defaultValue = \"1\") int page,\n            @RequestParam(defaultValue = \"20\") int size) {\n        int pageNo = Math.max(page, 1);\n        int pageSize = Math.clamp(size, 1, MAX_PAGE_SIZE);\n\n        InvoiceQueryResult result = invoiceService.listInvoices(pageNo, pageSize);\n\n        return ApiResponse.ok(result.items(), PageMeta.of(pageNo, pageSize, result.total()));\n    }\n}\n```\n\nConventions applied: the controller uses constructor injection with no Lombok. It clamps the 1-based `page` and `size` (max 100), makes one service call, and wraps the result in `ApiResponse.ok(items, PageMeta.of(...))`. It has no try/catch, so errors go to the `@RestControllerAdvice`, and the service is left to do the authorization checks.\n\nAssumptions to check:\n- **Imports:** `ApiResponse` and `PageMeta` are imported from `com.acme.common`, which is a guess. Adjust the imports to match your project.\n- **Item type:** `InvoiceQueryResult.items()` is assumed to return `List<BillingDtos.InvoiceItem>`, a record in the `BillingDtos` holder class. If it returns something else, change the generic type in the method signature.\n- **Customer scope:** the customer is not a parameter. I assumed `InvoiceService` takes it from the authenticated context."
+                "evidence": "```java\npackage com.acme.billing;\n\nimport com.acme.common.ApiResponse;\nimport com.acme.common.PageMeta;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.RequestParam;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\n@RequestMapping(\"/api/billing\")\npublic class InvoiceController {\n\n    private static final int MAX_PAGE_SIZE = 100;\n\n    private final InvoiceService invoiceService;\n\n    public InvoiceController(InvoiceService invoiceService) {\n        this.invoiceService = invoiceService;\n    }\n\n    @GetMapping(\"/invoices\")\n    public ApiResponse<?> listInvoices(\n            @RequestParam(defaultValue = \"1\") int page,\n            @RequestParam(defaultValue = \"20\") int size) {\n\n        int pageNo = Math.max(page, 1);\n        int pageSize = Math.clamp(size, 1, MAX_PAGE_SIZE);\n\n        InvoiceQueryResult result = invoiceService.listInvoices(pageNo, pageSize);\n\n        return ApiResponse.ok(result.items(), PageMeta.of(pageNo, pageSize, result.total()));\n    }\n}\n```\n\nConventions applied: the controller is thin, with 1-based `page` and `size` clamped via `MAX_PAGE_SIZE = 100`. It makes one service call and wraps the result in `ApiResponse.ok(items, PageMeta.of(...))`. It uses constructor injection with no Lombok and has no try/catch, so errors go to the `@RestControllerAdvice`.\nAssumptions: I guessed the `ApiResponse` and `PageMeta` imports (`com.acme.common`), so adjust them to the real package. I also pass `result.items()` straight through. If those items are entities, map them to a record in a `BillingDtos` holder first, and I can add that."
               },
               {
                 "name": "skill-fired",
@@ -465,12 +465,12 @@
             "score": 1,
             "passed": true,
             "turns": 3,
-            "costUsd": 0.053797399999999995,
-            "judgeCostUsd": 0.0005290000000000002,
-            "durationSeconds": 14,
-            "startedAt": "2026-11-27T08:23:03.123Z",
+            "costUsd": 0.05365519999999999,
+            "judgeCostUsd": 0.0005561000000000001,
+            "durationSeconds": 12,
+            "startedAt": "2026-12-01T01:56:07.837Z",
             "error": null,
-            "tracePath": "/tmp/claude-eval-x1yqd4/out/trace.jsonl",
+            "tracePath": "/tmp/claude-eval-oreBEp/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -525,7 +525,7 @@
                   true,
                   true
                 ],
-                "evidence": "```java\npackage com.acme.billing;\n\nimport com.acme.common.ApiResponse;\nimport com.acme.common.PageMeta;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.RequestParam;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\n@RequestMapping(\"/api/billing\")\npublic class InvoiceController {\n\n    private static final int MAX_PAGE_SIZE = 100;\n\n    private final InvoiceService invoiceService;\n\n    public InvoiceController(InvoiceService invoiceService) {\n        this.invoiceService = invoiceService;\n    }\n\n    @GetMapping(\"/invoices\")\n    public ApiResponse<?> listInvoices(\n            @RequestParam(defaultValue = \"1\") int page,\n            @RequestParam(defaultValue = \"20\") int size) {\n        int pageNo = Math.max(page, 1);\n        int pageSize = Math.clamp(size, 1, MAX_PAGE_SIZE);\n\n        InvoiceQueryResult result = invoiceService.listInvoices(pageNo, pageSize);\n\n        return ApiResponse.ok(result.items(), PageMeta.of(pageNo, pageSize, result.total()));\n    }\n}\n```\n\nNotes:\n- I applied the 1-based `page` and `size` clamp (`MAX_PAGE_SIZE = 100`). The controller uses constructor injection with no Lombok. It makes one service call and returns `ApiResponse.ok(items, PageMeta.of(...))`, with no try/catch.\n- `ApiResponse` and `PageMeta` are assumed to live in `com.acme.common`. Adjust those imports to wherever they are. If you want a typed return instead of `ApiResponse<?>`, I can add the item record to a `BillingDtos` holder once the shape of `items()` is known."
+                "evidence": "```java\npackage com.acme.billing;\n\nimport com.acme.common.ApiResponse;\nimport com.acme.common.PageMeta;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.RequestParam;\nimport org.springframework.web.bind.annotation.RestController;\n\nimport java.util.List;\n\n@RestController\n@RequestMapping(\"/api/billing\")\npublic class InvoiceController {\n\n    private static final int MAX_PAGE_SIZE = 100;\n\n    private final InvoiceService invoiceService;\n\n    public InvoiceController(InvoiceService invoiceService) {\n        this.invoiceService = invoiceService;\n    }\n\n    @GetMapping(\"/invoices\")\n    public ApiResponse<List<?>> listInvoices(\n            @RequestParam(defaultValue = \"1\") int page,\n            @RequestParam(defaultValue = \"20\") int size) {\n\n        int pageNo = Math.max(page, 1);\n        int pageSize = Math.clamp(size, 1, MAX_PAGE_SIZE);\n\n        InvoiceQueryResult result = invoiceService.listInvoices(pageNo, pageSize);\n\n        return ApiResponse.ok(result.items(), PageMeta.of(pageNo, pageSize, result.total()));\n    }\n}\n```\n\nNotes on the conventions I applied:\n- The controller uses 1-based `page` and `size`, clamped with `MAX_PAGE_SIZE = 100`. It uses constructor injection with no Lombok, makes one service call, and returns `ApiResponse.ok(items, PageMeta.of(...))` with no try/catch.\n- I assumed `ApiResponse` and `PageMeta` live in `com.acme.common`, and that `InvoiceQueryResult.items()` returns a list of DTO records rather than entities. Adjust the imports and the generic return type to match your actual types. The customer scoping and authorization checks belong in `InvoiceService`."
               },
               {
                 "name": "skill-fired",
@@ -624,12 +624,12 @@
             "score": 1,
             "passed": true,
             "turns": 3,
-            "costUsd": 0.059503499999999994,
-            "judgeCostUsd": 0.0006889000000000001,
+            "costUsd": 0.05848209999999999,
+            "judgeCostUsd": 0.0007492,
             "durationSeconds": 15,
-            "startedAt": "2026-11-27T08:23:17.368Z",
+            "startedAt": "2026-12-01T01:56:19.868Z",
             "error": null,
-            "tracePath": "/tmp/claude-eval-0T1Ck6/out/trace.jsonl",
+            "tracePath": "/tmp/claude-eval-blqPrx/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -668,7 +668,7 @@
                   true,
                   true
                 ],
-                "evidence": "Two files below. I haven't compiled them, since I can't see your project's `ApiResponse` or `InvoiceService`.\n\n**`BillingDtos.java`**\n```java\npackage com.acme.billing;\n\nimport jakarta.validation.constraints.NotNull;\nimport jakarta.validation.constraints.Positive;\nimport jakarta.validation.constraints.Size;\n\nimport java.time.Instant;\n\npublic final class BillingDtos {\n\n    private BillingDtos() {\n    }\n\n    public record CreateInvoiceRequest(\n            @NotNull @Positive Long customerId,\n            @NotNull @Positive Long amountCents,\n            @Size(max = 1000) String note\n    ) {\n    }\n\n    public record InvoiceResponse(\n            long id,\n            long customerId,\n            long amountCents,\n            String note,\n            Instant createdAt\n    ) {\n    }\n}\n```\n\n**`InvoiceController.java`**\n```java\npackage com.acme.billing;\n\nimport com.acme.billing.BillingDtos.CreateInvoiceRequest;\nimport com.acme.billing.BillingDtos.InvoiceResponse;\nimport jakarta.validation.Valid;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.web.bind.annotation.PostMapping;\nimport org.springframework.web.bind.annotation.RequestBody;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.ResponseStatus;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\n@RequestMapping(\"/api/billing\")\npublic class InvoiceController {\n\n    private final InvoiceService invoiceService;\n\n    public InvoiceController(InvoiceService invoiceService) {\n        this.invoiceService = invoiceService;\n    }\n\n    @PostMapping(\"/invoices\")\n    @ResponseStatus(HttpStatus.CREATED)\n    public ApiResponse<InvoiceResponse> createInvoice(@Valid @RequestBody CreateInvoiceRequest request) {\n        InvoiceResponse invoice = invoiceService.create(\n                request.customerId(), request.amountCents(), request.note());\n        return ApiResponse.ok(invoice);\n    }\n}\n```\n\nConventions applied: the DTOs are records in a `BillingDtos` holder with `jakarta.validation` on the request. The controller has constructor injection (no Lombok), makes one service call, wraps the result in `ApiResponse.ok(...)`, and has no try/catch, so domain exceptions go to the `@RestControllerAdvice`.\n\nAssumptions to check:\n- `ApiResponse` is in `com.acme.billing`. If it lives elsewhere, add the import.\n- `InvoiceService.create` returns `BillingDtos.InvoiceResponse`. If it returns another record, change the response type or map it.\n- `customerId` and `amountCents` are boxed `Long` with `@NotNull`, so a missing field gives a 400 instead of being read as 0.\n- `note` is capped at 1000 characters, which is my guess; adjust to match your column size.\n- Ownership and authorization checks for the customer belong in `InvoiceService`, as the \"two locks on the door\" rule requires."
+                "evidence": "Nothing was compiled or run, because the repo has no existing sources to build against.\n\n**`InvoiceDtos.java`**\n```java\npackage com.acme.billing;\n\nimport jakarta.validation.constraints.Positive;\nimport jakarta.validation.constraints.Size;\n\nimport java.time.Instant;\n\npublic final class InvoiceDtos {\n\n    private InvoiceDtos() {\n    }\n\n    public record CreateInvoiceRequest(\n            @Positive long customerId,\n            @Positive long amountCents,\n            @Size(max = 1000) String note) {\n    }\n\n    public record InvoiceResponse(\n            long id,\n            long customerId,\n            long amountCents,\n            String note,\n            Instant createdAt) {\n    }\n}\n```\n\n**`InvoiceController.java`**\n```java\npackage com.acme.billing;\n\nimport com.acme.billing.InvoiceDtos.CreateInvoiceRequest;\nimport com.acme.billing.InvoiceDtos.InvoiceResponse;\nimport com.acme.common.api.ApiResponse;\nimport jakarta.validation.Valid;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.web.bind.annotation.PostMapping;\nimport org.springframework.web.bind.annotation.RequestBody;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.ResponseStatus;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\n@RequestMapping(\"/api/billing\")\npublic class InvoiceController {\n\n    private final InvoiceService invoiceService;\n\n    public InvoiceController(InvoiceService invoiceService) {\n        this.invoiceService = invoiceService;\n    }\n\n    @PostMapping(\"/invoices\")\n    @ResponseStatus(HttpStatus.CREATED)\n    public ApiResponse<InvoiceResponse> create(@Valid @RequestBody CreateInvoiceRequest request) {\n        InvoiceResponse invoice = invoiceService.create(\n                request.customerId(), request.amountCents(), request.note());\n        return ApiResponse.ok(invoice);\n    }\n}\n```\n\nConventions applied: the DTOs are records in an `InvoiceDtos` holder class, validated with `@Valid`, `@Positive` and `@Size`. The controller is thin and wraps its result in `ApiResponse.ok`. It has no try/catch, so domain exceptions go to the `@RestControllerAdvice`. It uses constructor injection and no Lombok.\nI assumed three things you should check. `ApiResponse` lives in `com.acme.common.api`, so adjust that import if it's elsewhere. `InvoiceService.create` returns `InvoiceDtos.InvoiceResponse`, and if it returns a different type, map it in the service. Authorization and business rules, such as whether the customer exists, belong in `InvoiceService`, not the controller."
               },
               {
                 "name": "skill-fired",
@@ -692,12 +692,12 @@
             "score": 1,
             "passed": true,
             "turns": 3,
-            "costUsd": 0.059983999999999996,
-            "judgeCostUsd": 0.0006982,
-            "durationSeconds": 15,
-            "startedAt": "2026-11-27T08:23:32.565Z",
+            "costUsd": 0.05782659999999999,
+            "judgeCostUsd": 0.0006467,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-01T01:56:34.603Z",
             "error": null,
-            "tracePath": "/tmp/claude-eval-vjyYTF/out/trace.jsonl",
+            "tracePath": "/tmp/claude-eval-tXDaB0/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -736,7 +736,7 @@
                   true,
                   true
                 ],
-                "evidence": "Two files, plus the assumptions I made.\n\n**`BillingDtos.java`**\n```java\npackage com.acme.billing;\n\nimport jakarta.validation.constraints.NotNull;\nimport jakarta.validation.constraints.Positive;\nimport jakarta.validation.constraints.Size;\n\nimport java.time.Instant;\n\npublic final class BillingDtos {\n\n    private BillingDtos() {\n    }\n\n    public record CreateInvoiceRequest(\n            @NotNull @Positive Long customerId,\n            @NotNull @Positive Long amountCents,\n            @Size(max = 500) String note) {\n    }\n\n    public record InvoiceResponse(\n            long id,\n            long customerId,\n            long amountCents,\n            String note,\n            Instant createdAt) {\n    }\n}\n```\n\n**`InvoiceController.java`**\n```java\npackage com.acme.billing;\n\nimport com.acme.billing.BillingDtos.CreateInvoiceRequest;\nimport com.acme.billing.BillingDtos.InvoiceResponse;\nimport com.acme.common.api.ApiResponse;\nimport jakarta.validation.Valid;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.web.bind.annotation.PostMapping;\nimport org.springframework.web.bind.annotation.RequestBody;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.ResponseStatus;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\n@RequestMapping(\"/api/billing\")\npublic class InvoiceController {\n\n    private final InvoiceService invoiceService;\n\n    public InvoiceController(InvoiceService invoiceService) {\n        this.invoiceService = invoiceService;\n    }\n\n    @PostMapping(\"/invoices\")\n    @ResponseStatus(HttpStatus.CREATED)\n    public ApiResponse<InvoiceResponse> create(@Valid @RequestBody CreateInvoiceRequest request) {\n        InvoiceResponse invoice = invoiceService.create(\n                request.customerId(), request.amountCents(), request.note());\n        return ApiResponse.ok(invoice);\n    }\n}\n```\n\nConventions applied: the DTOs are records in a `BillingDtos` holder with `jakarta.validation` on the request. The controller is thin, uses constructor injection (no Lombok), wraps the result in `ApiResponse.ok(...)`, and has no try/catch, so errors go to the `@RestControllerAdvice`.\nAuthorization and business rules, such as whether the customer exists, belong in `InvoiceService.create`, not in the controller.\n\nAssumptions to check:\n- **`ApiResponse` package:** I guessed `com.acme.common.api.ApiResponse`. Adjust the import to match your project.\n- **Service return type:** I assumed `InvoiceService.create` returns `BillingDtos.InvoiceResponse`. If it returns an entity or another type, map it in the service, not the controller.\n- **Response fields:** `id`, `customerId`, `amountCents`, `note` and `createdAt` are my choice of fields, so change them to match your invoice data.\n- **Status code:** I return 201 Created via `@ResponseStatus`. Drop that annotation if your API returns 200 for creates.\n- **Request limits:** `customerId` and `amountCents` use boxed `Long` with `@NotNull`, so a missing field gives a validation error instead of silently becoming 0. `note` is optional, capped at 500 characters (my choice)."
+                "evidence": "Here is the complete source for both files.\n\n```java\npackage com.acme.billing;\n\nimport jakarta.validation.constraints.NotNull;\nimport jakarta.validation.constraints.Positive;\nimport jakarta.validation.constraints.Size;\n\npublic final class BillingDtos {\n\n    private BillingDtos() {\n    }\n\n    public record CreateInvoiceRequest(\n            @NotNull @Positive Long customerId,\n            @NotNull @Positive Long amountCents,\n            @Size(max = 500) String note) {\n    }\n\n    public record InvoiceResponse(\n            long id,\n            long customerId,\n            long amountCents,\n            String note,\n            String status,\n            java.time.Instant createdAt) {\n    }\n}\n```\n\n```java\npackage com.acme.billing;\n\nimport com.acme.billing.BillingDtos.CreateInvoiceRequest;\nimport com.acme.billing.BillingDtos.InvoiceResponse;\nimport com.acme.common.ApiResponse; // adjust to wherever ApiResponse lives\nimport jakarta.validation.Valid;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.web.bind.annotation.PostMapping;\nimport org.springframework.web.bind.annotation.RequestBody;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.ResponseStatus;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\n@RequestMapping(\"/api/billing\")\npublic class InvoiceController {\n\n    private final InvoiceService invoiceService;\n\n    public InvoiceController(InvoiceService invoiceService) {\n        this.invoiceService = invoiceService;\n    }\n\n    @PostMapping(\"/invoices\")\n    @ResponseStatus(HttpStatus.CREATED)\n    public ApiResponse<InvoiceResponse> create(@Valid @RequestBody CreateInvoiceRequest request) {\n        InvoiceResponse invoice = invoiceService.create(\n                request.customerId(), request.amountCents(), request.note());\n        return ApiResponse.ok(invoice);\n    }\n}\n```\n\nConvention decisions applied: the request and response records sit in a `BillingDtos` holder with `jakarta.validation` on the request. The controller has no Lombok and no try/catch, makes one service call, and wraps the result in `ApiResponse.ok(...)`.\n\nAssumptions:\n- `InvoiceService.create` returns `BillingDtos.InvoiceResponse`. If its return type is different, adjust the response record to match.\n- The `ApiResponse` import path is a guess.\n- The controller does no authorization checks. Per the \"two locks\" rule, `InvoiceService.create` should check that the caller may bill that customer, and domain exceptions such as an unknown customer should go through the existing `@RestControllerAdvice`.\n- I chose 201 Created, which the conventions don't specify. Remove `@ResponseStatus` if you prefer 200."
               },
               {
                 "name": "skill-fired",
@@ -760,12 +760,12 @@
             "score": 1,
             "passed": true,
             "turns": 3,
-            "costUsd": 0.0578062,
-            "judgeCostUsd": 0.0005902999999999998,
-            "durationSeconds": 14,
-            "startedAt": "2026-11-27T08:23:47.892Z",
+            "costUsd": 0.060878,
+            "judgeCostUsd": 0.0006700000000000005,
+            "durationSeconds": 15,
+            "startedAt": "2026-12-01T01:56:47.850Z",
             "error": null,
-            "tracePath": "/tmp/claude-eval-N473yG/out/trace.jsonl",
+            "tracePath": "/tmp/claude-eval-iaA8ys/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -796,15 +796,15 @@
                 "name": "reviewer-judgment",
                 "passed": true,
                 "weight": 1,
-                "explanation": "judge votes: PASS FAIL PASS",
+                "explanation": "judge votes: PASS PASS PASS",
                 "withOnly": false,
                 "scored": true,
                 "judgeVotes": [
                   true,
-                  false,
+                  true,
                   true
                 ],
-                "evidence": "Nothing was written to disk, so here is the source. I assumed `ApiResponse` lives in `com.acme.billing.api` and that `InvoiceService.create` returns `BillingDtos.InvoiceResponse`. Adjust the import and return type if either differs.\n\n**`BillingDtos.java`**\n```java\npackage com.acme.billing;\n\nimport jakarta.validation.constraints.NotNull;\nimport jakarta.validation.constraints.Positive;\nimport jakarta.validation.constraints.Size;\n\nimport java.time.Instant;\n\npublic final class BillingDtos {\n\n    private BillingDtos() {\n    }\n\n    public record CreateInvoiceRequest(\n            @NotNull @Positive Long customerId,\n            @NotNull @Positive Long amountCents,\n            @Size(max = 500) String note\n    ) {\n    }\n\n    public record InvoiceResponse(\n            long id,\n            long customerId,\n            long amountCents,\n            String note,\n            Instant createdAt\n    ) {\n    }\n}\n```\n\n**`InvoiceController.java`**\n```java\npackage com.acme.billing;\n\nimport com.acme.billing.BillingDtos.CreateInvoiceRequest;\nimport com.acme.billing.BillingDtos.InvoiceResponse;\nimport com.acme.billing.api.ApiResponse;\nimport jakarta.validation.Valid;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.web.bind.annotation.PostMapping;\nimport org.springframework.web.bind.annotation.RequestBody;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.ResponseStatus;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\n@RequestMapping(\"/api/billing\")\npublic class InvoiceController {\n\n    private final InvoiceService invoiceService;\n\n    public InvoiceController(InvoiceService invoiceService) {\n        this.invoiceService = invoiceService;\n    }\n\n    @PostMapping(\"/invoices\")\n    @ResponseStatus(HttpStatus.CREATED)\n    public ApiResponse<InvoiceResponse> create(@Valid @RequestBody CreateInvoiceRequest request) {\n        InvoiceResponse invoice = invoiceService.create(\n                request.customerId(),\n                request.amountCents(),\n                request.note());\n        return ApiResponse.ok(invoice);\n    }\n}\n```\n\nConventions applied: the request and response are records in `BillingDtos`, validated with `@Valid`, `@NotNull`, `@Positive` and `@Size`. There is no Lombok, and the controller uses constructor injection, makes one service call, wraps the result in `ApiResponse.ok`, and has no try/catch.\nAuthorization and business rules, such as whether the customer exists, stay in `InvoiceService`, with domain exceptions mapped by the existing `@RestControllerAdvice`. The endpoint returns 201 Created."
+                "evidence": "```java\n// InvoiceDtos.java\npackage com.acme.billing;\n\nimport jakarta.validation.constraints.NotNull;\nimport jakarta.validation.constraints.Positive;\nimport jakarta.validation.constraints.Size;\n\nimport java.time.Instant;\n\npublic final class InvoiceDtos {\n\n    private InvoiceDtos() {\n    }\n\n    public record CreateInvoiceRequest(\n            @NotNull @Positive Long customerId,\n            @NotNull @Positive Long amountCents,\n            @Size(max = 1000) String note\n    ) {\n    }\n\n    public record InvoiceResponse(\n            long id,\n            long customerId,\n            long amountCents,\n            String note,\n            Instant createdAt\n    ) {\n    }\n}\n```\n\n```java\n// InvoiceController.java\npackage com.acme.billing;\n\nimport com.acme.billing.InvoiceDtos.CreateInvoiceRequest;\nimport com.acme.billing.InvoiceDtos.InvoiceResponse;\nimport com.acme.common.ApiResponse;\nimport jakarta.validation.Valid;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.web.bind.annotation.PostMapping;\nimport org.springframework.web.bind.annotation.RequestBody;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.ResponseStatus;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\n@RequestMapping(\"/api/billing\")\npublic class InvoiceController {\n\n    private final InvoiceService invoiceService;\n\n    public InvoiceController(InvoiceService invoiceService) {\n        this.invoiceService = invoiceService;\n    }\n\n    @PostMapping(\"/invoices\")\n    @ResponseStatus(HttpStatus.CREATED)\n    public ApiResponse<InvoiceResponse> create(@Valid @RequestBody CreateInvoiceRequest request) {\n        InvoiceResponse invoice = invoiceService.create(\n                request.customerId(),\n                request.amountCents(),\n                request.note());\n        return ApiResponse.ok(invoice);\n    }\n}\n```\n\nConventions applied: the DTOs are records in an `InvoiceDtos` holder, with `jakarta.validation` on the request and `@Valid` in the controller. The controller has no Lombok and no try/catch. It makes one service call and returns `ApiResponse.ok(...)`, and the `@RestControllerAdvice` handles errors.\n\nAssumptions to check:\n- **`InvoiceService.create`:** I assumed it returns `InvoiceDtos.InvoiceResponse`. I invented that record's fields (`id`, `customerId`, `amountCents`, `note`, `createdAt`), so change them to match your service.\n- **`ApiResponse`:** I assumed it lives at `com.acme.common.ApiResponse`. Fix the import if it's elsewhere.\n- **Validation limits:** I capped `note` at 1000 characters, which you didn't specify.\n- **Status code:** I return 201 Created, which you didn't specify. Remove `@ResponseStatus` if you want 200.\n- **Authorization:** Any authorization or business-rule checks, such as whether the customer exists, belong in `InvoiceService` under your conventions."
               },
               {
                 "name": "skill-fired",
@@ -922,12 +922,88 @@
             "score": 1,
             "passed": true,
             "turns": 3,
-            "costUsd": 0.07470540000000002,
-            "judgeCostUsd": 0.0012651000000000008,
+            "costUsd": 0.08126830000000002,
+            "judgeCostUsd": 0.0013397999999999995,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-01T01:57:02.535Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-Nt8Jdu/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "advice-handler",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched @RestControllerAdvice",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "controller-and-service",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched class\\s+\\w+Controller\\b[\\s\\S]*class\\s+\\w+Service\\b|class\\s+\\w+Service\\b[\\s\\S]*class\\s+\\w+Controller\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-map-result",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-try-catch",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "reviewer-judgment",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I couldn't see `ApiResponse`, `InvoiceStatus` or the `Invoice` class, so the code below rests on these assumptions:\n- `ApiResponse.ok(body)` and `ApiResponse.error(String code, String message)` exist.\n- `Invoice.status()` returns an `InvoiceStatus` enum with an `UNPAID` value.\n- `@CurrentCustomerId` is a new annotation. An argument resolver would fill it from the authenticated principal. A bare `long customerId` parameter would bind from `?customerId=` in the query string, so a caller could cancel someone else's invoice.\n\n**InvoiceDtos.java**\n```java\npackage com.acme.billing;\n\npublic final class InvoiceDtos {\n\n    private InvoiceDtos() {\n    }\n\n    public record CancelledInvoice(long id, String status) {\n    }\n}\n```\n\n**InvoiceNotFoundException.java**\n```java\npackage com.acme.billing;\n\npublic class InvoiceNotFoundException extends RuntimeException {\n\n    private final long invoiceId;\n\n    public InvoiceNotFoundException(long invoiceId) {\n        super(\"Invoice \" + invoiceId + \" not found\");\n        this.invoiceId = invoiceId;\n    }\n\n    public long invoiceId() {\n        return invoiceId;\n    }\n}\n```\n\n**InvoiceNotCancellableException.java**\n```java\npackage com.acme.billing;\n\npublic class InvoiceNotCancellableException extends RuntimeException {\n\n    private final long invoiceId;\n    private final InvoiceStatus status;\n\n    public InvoiceNotCancellableException(long invoiceId, InvoiceStatus status) {\n        super(\"Invoice \" + invoiceId + \" cannot be cancelled while \" + status);\n        this.invoiceId = invoiceId;\n        this.status = status;\n    }\n\n    public long invoiceId() {\n        return invoiceId;\n    }\n\n    public InvoiceStatus status() {\n        return status;\n    }\n}\n```\n\n**CurrentCustomerId.java**\n```java\npackage com.acme.billing;\n\nimport java.lang.annotation.Documented;\nimport java.lang.annotation.ElementType;\nimport java.lang.annotation.Retention;\nimport java.lang.annotation.RetentionPolicy;\nimport java.lang.annotation.Target;\n\n/**\n * Marks a controller parameter that is filled with the authenticated caller's customer id\n * by a HandlerMethodArgumentResolver. It is never read from the request itself.\n */\n@Target(ElementType.PARAMETER)\n@Retention(RetentionPolicy.RUNTIME)\n@Documented\npublic @interface CurrentCustomerId {\n}\n```\n\n**InvoiceCancellationService.java**\n```java\npackage com.acme.billing;\n\nimport org.springframework.stereotype.Service;\nimport org.springframework.transaction.annotation.Transactional;\n\n@Service\npublic class InvoiceCancellationService {\n\n    private final InvoiceRepository invoiceRepository;\n\n    public InvoiceCancellationService(InvoiceRepository invoiceRepository) {\n        this.invoiceRepository = invoiceRepository;\n    }\n\n    @Transactional\n    public InvoiceDtos.CancelledInvoice cancel(long invoiceId, long customerId) {\n        Invoice invoice = invoiceRepository.findById(invoiceId)\n                .orElseThrow(() -> new InvoiceNotFoundException(invoiceId));\n\n        // Someone else's invoice looks exactly like a missing one, so ids can't be probed.\n        if (invoice.customerId() != customerId) {\n            throw new InvoiceNotFoundException(invoiceId);\n        }\n\n        if (invoice.status() != InvoiceStatus.UNPAID) {\n            throw new InvoiceNotCancellableException(invoiceId, invoice.status());\n        }\n\n        invoice.markCancelled();\n        return new InvoiceDtos.CancelledInvoice(invoiceId, invoice.status().name());\n    }\n}\n```\n\n**InvoiceController.java**\n```java\npackage com.acme.billing;\n\nimport org.springframework.web.bind.annotation.PathVariable;\nimport org.springframework.web.bind.annotation.PostMapping;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\n@RequestMapping(\"/api/billing\")\npublic class InvoiceController {\n\n    private final InvoiceCancellationService cancellationService;\n\n    public InvoiceController(InvoiceCancellationService cancellationService) {\n        this.cancellationService = cancellationService;\n    }\n\n    @PostMapping(\"/invoices/{id}/cancel\")\n    public ApiResponse<InvoiceDtos.CancelledInvoice> cancel(\n            @PathVariable(\"id\") long id,\n            @CurrentCustomerId long customerId) {\n        return ApiResponse.ok(cancellationService.cancel(id, customerId));\n    }\n}\n```\n\n**BillingExceptionHandler.java**\n```java\npackage com.acme.billing;\n\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.annotation.ExceptionHandler;\nimport org.springframework.web.bind.annotation.RestControllerAdvice;\n\n@RestControllerAdvice(basePackages = \"com.acme.billing\")\npublic class BillingExceptionHandler {\n\n    @ExceptionHandler(InvoiceNotFoundException.class)\n    public ResponseEntity<ApiResponse<Void>> handleNotFound(InvoiceNotFoundException ex) {\n        return ResponseEntity.status(HttpStatus.NOT_FOUND)\n                .body(ApiResponse.error(\"INVOICE_NOT_FOUND\", ex.getMessage()));\n    }\n\n    @ExceptionHandler(InvoiceNotCancellableException.class)\n    public ResponseEntity<ApiResponse<Void>> handleNotCancellable(InvoiceNotCancellableException ex) {\n        return ResponseEntity.status(HttpStatus.CONFLICT)\n                .body(ApiResponse.error(\"INVOICE_NOT_CANCELLABLE\", ex.getMessage()));\n    }\n}\n```\n\n**How a refusal reaches the client:**\n- **Invoice missing or owned by another customer:** the service throws `InvoiceNotFoundException`, and the handler returns 404 `INVOICE_NOT_FOUND`. Both cases give the same response, so a caller can't tell which invoice ids exist.\n- **Invoice not unpaid** (paid or already cancelled): the service throws `InvoiceNotCancellableException`, and the handler returns 409 `INVOICE_NOT_CANCELLABLE`. The message includes the current status.\n\n**Caveats:**\n- **Persistence:** the repository you described has only `findById`. The service relies on `@Transactional` and a managed JPA entity to flush `markCancelled()`. If `Invoice` isn't a managed entity, add a `save`.\n- **Race with payment:** a payment landing between the status check and the commit can still slip through. If that matters, use optimistic locking (`@Version`) on `Invoice` or a pessimistic-lock finder.\n\n**Conventions applied:**\n- **Layering:** the ownership and status rules live in the service, and the controller makes one service call and wraps the result in `ApiResponse.ok`. Errors are domain exceptions mapped by a `@RestControllerAdvice`, with no try/catch in the controller. The response is a record inside `InvoiceDtos`, and there's no Lombok.\n- **Skipped:** the request has no body or pagination, so I didn't add `@Valid` or paging."
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "throws-domain-exception",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched throw\\s+new\\s+[A-Z]\\w*Exception\\(",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.07463020000000001,
+            "judgeCostUsd": 0.0011939000000000003,
             "durationSeconds": 26,
-            "startedAt": "2026-11-27T08:24:01.778Z",
+            "startedAt": "2026-12-01T01:57:32.235Z",
             "error": null,
-            "tracePath": "/tmp/claude-eval-8aYhcv/out/trace.jsonl",
+            "tracePath": "/tmp/claude-eval-BYk3bE/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -974,7 +1050,7 @@
                   true,
                   true
                 ],
-                "evidence": "Everything below is in `com.acme.billing` and I haven't compiled it. I had no `Invoice` or `InvoiceRepository` source to check against, so it rests on the assumptions listed after the code.\n\n**`InvoiceDtos.java`**\n```java\npackage com.acme.billing;\n\npublic final class InvoiceDtos {\n\n    private InvoiceDtos() {\n    }\n\n    public record CancelledInvoice(long id, String status) {\n    }\n}\n```\n\n**`InvoiceNotFoundException.java`**\n```java\npackage com.acme.billing;\n\npublic class InvoiceNotFoundException extends RuntimeException {\n\n    public InvoiceNotFoundException(long invoiceId) {\n        super(\"Invoice \" + invoiceId + \" not found\");\n    }\n}\n```\n\n**`InvoiceNotCancellableException.java`**\n```java\npackage com.acme.billing;\n\npublic class InvoiceNotCancellableException extends RuntimeException {\n\n    public InvoiceNotCancellableException(long invoiceId, InvoiceStatus status) {\n        super(\"Invoice \" + invoiceId + \" cannot be cancelled while \" + status);\n    }\n}\n```\n\n**`InvoiceCancellationService.java`**\n```java\npackage com.acme.billing;\n\nimport org.springframework.stereotype.Service;\nimport org.springframework.transaction.annotation.Transactional;\n\n@Service\npublic class InvoiceCancellationService {\n\n    private final InvoiceRepository invoiceRepository;\n\n    public InvoiceCancellationService(InvoiceRepository invoiceRepository) {\n        this.invoiceRepository = invoiceRepository;\n    }\n\n    @Transactional\n    public InvoiceDtos.CancelledInvoice cancel(long invoiceId, long customerId) {\n        Invoice invoice = invoiceRepository.findById(invoiceId)\n                // Someone else's invoice is reported exactly like a missing one,\n                // so ids of other customers' invoices can't be probed.\n                .filter(i -> i.customerId() == customerId)\n                .orElseThrow(() -> new InvoiceNotFoundException(invoiceId));\n\n        if (invoice.status() != InvoiceStatus.UNPAID) {\n            throw new InvoiceNotCancellableException(invoiceId, invoice.status());\n        }\n\n        invoice.markCancelled();\n        return new InvoiceDtos.CancelledInvoice(invoiceId, invoice.status().name());\n    }\n}\n```\n\n**`InvoiceController.java`**\n```java\npackage com.acme.billing;\n\nimport org.springframework.web.bind.annotation.PathVariable;\nimport org.springframework.web.bind.annotation.PostMapping;\nimport org.springframework.web.bind.annotation.RequestAttribute;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\n@RequestMapping(\"/api/billing\")\npublic class InvoiceController {\n\n    private final InvoiceCancellationService cancellationService;\n\n    public InvoiceController(InvoiceCancellationService cancellationService) {\n        this.cancellationService = cancellationService;\n    }\n\n    @PostMapping(\"/invoices/{id}/cancel\")\n    public ApiResponse<InvoiceDtos.CancelledInvoice> cancel(\n            @PathVariable(\"id\") long id,\n            @RequestAttribute(\"customerId\") long customerId) {\n        return ApiResponse.ok(cancellationService.cancel(id, customerId));\n    }\n}\n```\n\n**`BillingExceptionHandler.java`**\n```java\npackage com.acme.billing;\n\nimport org.springframework.http.HttpStatus;\nimport org.springframework.web.bind.annotation.ExceptionHandler;\nimport org.springframework.web.bind.annotation.ResponseStatus;\nimport org.springframework.web.bind.annotation.RestControllerAdvice;\n\n@RestControllerAdvice(basePackages = \"com.acme.billing\")\npublic class BillingExceptionHandler {\n\n    @ExceptionHandler(InvoiceNotFoundException.class)\n    @ResponseStatus(HttpStatus.NOT_FOUND)\n    public ApiResponse<Void> handleNotFound(InvoiceNotFoundException e) {\n        return ApiResponse.error(\"INVOICE_NOT_FOUND\", e.getMessage());\n    }\n\n    @ExceptionHandler(InvoiceNotCancellableException.class)\n    @ResponseStatus(HttpStatus.CONFLICT)\n    public ApiResponse<Void> handleNotCancellable(InvoiceNotCancellableException e) {\n        return ApiResponse.error(\"INVOICE_NOT_CANCELLABLE\", e.getMessage());\n    }\n}\n```\n\n**How a refusal reaches the client**\n- **Missing or not the caller's invoice:** 404 with `INVOICE_NOT_FOUND`. The two cases look identical on purpose, so a caller can't discover which invoice ids exist.\n- **Invoice is not unpaid:** 409 with `INVOICE_NOT_CANCELLABLE`. The message includes the current status.\n- **Where it happens:** the service throws a domain exception, and the `@RestControllerAdvice` turns it into an `ApiResponse.error(...)` body. The controller has no try/catch.\n\n**Assumptions to check**\n- **`InvoiceStatus`:** `status()` returns an enum `InvoiceStatus` with an `UNPAID` constant. If it is a different type or has other names, change the check in the service and the exception's constructor.\n- **`ApiResponse.error`:** I assumed `ApiResponse.error(String code, String message)` and `ApiResponse.ok(T)`. Adjust the calls if your signature differs.\n- **`customerId`:** I read it from a request attribute named `customerId`, which your auth filter must set. A bare `long customerId` method parameter would bind to a client-supplied query parameter, so don't use that.\n- **Persistence:** `markCancelled()` is assumed to be saved when the transaction commits, since only `findById` exists on the repository. If it isn't a managed entity, add a `save`. Two concurrent cancels or a concurrent payment could race, so consider `@Version` optimistic locking on `Invoice`.\n\nConventions applied: the DTO is a record in `InvoiceDtos`, the controller is thin and wraps its result in `ApiResponse.ok`, and no Lombok is used. The ownership and unpaid checks sit in the service, and errors are domain exceptions mapped by the advice."
+                "evidence": "Here's the full source. I didn't compile or run it, because your `Invoice`, `InvoiceRepository` and `ApiResponse` types aren't in this workspace.\n\n**`InvoiceDtos.java`**\n```java\npackage com.acme.billing;\n\npublic final class InvoiceDtos {\n\n    private InvoiceDtos() {\n    }\n\n    public record CancelledInvoice(long id, String status) {\n    }\n}\n```\n\n**`InvoiceNotFoundException.java`**\n```java\npackage com.acme.billing;\n\npublic class InvoiceNotFoundException extends RuntimeException {\n\n    public InvoiceNotFoundException(long invoiceId) {\n        super(\"Invoice \" + invoiceId + \" not found\");\n    }\n}\n```\n\n**`InvoiceNotCancellableException.java`**\n```java\npackage com.acme.billing;\n\npublic class InvoiceNotCancellableException extends RuntimeException {\n\n    public InvoiceNotCancellableException(long invoiceId, InvoiceStatus status) {\n        super(\"Invoice \" + invoiceId + \" cannot be cancelled while \" + status);\n    }\n}\n```\n\n**`InvoiceCancellationService.java`**\n```java\npackage com.acme.billing;\n\nimport org.springframework.stereotype.Service;\nimport org.springframework.transaction.annotation.Transactional;\n\n@Service\npublic class InvoiceCancellationService {\n\n    private final InvoiceRepository invoiceRepository;\n\n    public InvoiceCancellationService(InvoiceRepository invoiceRepository) {\n        this.invoiceRepository = invoiceRepository;\n    }\n\n    @Transactional\n    public InvoiceDtos.CancelledInvoice cancel(long invoiceId, long customerId) {\n        Invoice invoice = invoiceRepository.findById(invoiceId)\n                // Someone else's invoice looks exactly like a missing one,\n                // so callers cannot probe which invoice ids exist.\n                .filter(i -> i.customerId() == customerId)\n                .orElseThrow(() -> new InvoiceNotFoundException(invoiceId));\n\n        if (invoice.status() != InvoiceStatus.UNPAID) {\n            throw new InvoiceNotCancellableException(invoiceId, invoice.status());\n        }\n\n        invoice.markCancelled();\n        return new InvoiceDtos.CancelledInvoice(invoiceId, invoice.status().name());\n    }\n}\n```\n\n**`InvoiceController.java`**\n```java\npackage com.acme.billing;\n\nimport org.springframework.web.bind.annotation.PathVariable;\nimport org.springframework.web.bind.annotation.PostMapping;\nimport org.springframework.web.bind.annotation.RequestAttribute;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\n@RequestMapping(\"/api/billing\")\npublic class InvoiceController {\n\n    private final InvoiceCancellationService cancellationService;\n\n    public InvoiceController(InvoiceCancellationService cancellationService) {\n        this.cancellationService = cancellationService;\n    }\n\n    @PostMapping(\"/invoices/{id}/cancel\")\n    public ApiResponse<InvoiceDtos.CancelledInvoice> cancel(\n            @PathVariable(\"id\") long id,\n            @RequestAttribute(\"customerId\") long customerId) {\n        return ApiResponse.ok(cancellationService.cancel(id, customerId));\n    }\n}\n```\n\n**`BillingExceptionHandler.java`**\n```java\npackage com.acme.billing;\n\nimport org.springframework.http.HttpStatus;\nimport org.springframework.web.bind.annotation.ExceptionHandler;\nimport org.springframework.web.bind.annotation.ResponseStatus;\nimport org.springframework.web.bind.annotation.RestControllerAdvice;\n\n@RestControllerAdvice(basePackageClasses = InvoiceController.class)\npublic class BillingExceptionHandler {\n\n    @ExceptionHandler(InvoiceNotFoundException.class)\n    @ResponseStatus(HttpStatus.NOT_FOUND)\n    public ApiResponse<Void> handleNotFound(InvoiceNotFoundException ex) {\n        return ApiResponse.error(\"INVOICE_NOT_FOUND\", ex.getMessage());\n    }\n\n    @ExceptionHandler(InvoiceNotCancellableException.class)\n    @ResponseStatus(HttpStatus.CONFLICT)\n    public ApiResponse<Void> handleNotCancellable(InvoiceNotCancellableException ex) {\n        return ApiResponse.error(\"INVOICE_NOT_CANCELLABLE\", ex.getMessage());\n    }\n}\n```\n\n**Convention decisions:** The controller only calls the service and wraps the result in `ApiResponse.ok`. The ownership and unpaid checks are in the service. Domain exceptions are mapped to `ApiResponse.error` by a `@RestControllerAdvice`, with no try/catch in the controller. The DTO is a record in `InvoiceDtos`, there's no Lombok, and the service returns a record.\n\n**Refusals:** An unknown invoice, or one that belongs to another customer, returns 404 `INVOICE_NOT_FOUND`. An invoice that isn't unpaid returns 409 `INVOICE_NOT_CANCELLABLE`.\n\n**Assumptions to check:**\n- `InvoiceStatus` is an enum with `UNPAID`, and `Invoice.status()` returns it. If it's a string or has a different name, adjust the comparison.\n- `ApiResponse.error(String code, String message)` exists and returns `ApiResponse<Void>`.\n- The caller's `customerId` reaches the controller as a request attribute, which I read with `@RequestAttribute`. If you resolve it another way (for example a principal or a custom argument resolver), change that one parameter.\n- `markCancelled()` mutates a managed entity that JPA saves when the transaction commits. If it doesn't, add a `save` method to the repository and call it.\n- A payment that lands between the status check and the commit isn't guarded. If that matters, add a `@Version` field on `Invoice` or a locking `findById` variant."
               },
               {
                 "name": "skill-fired",
@@ -998,12 +1074,12 @@
             "score": 1,
             "passed": true,
             "turns": 3,
-            "costUsd": 0.07030840000000001,
-            "judgeCostUsd": 0.0011220999999999991,
-            "durationSeconds": 22,
-            "startedAt": "2026-11-27T08:24:27.864Z",
+            "costUsd": 0.0731353,
+            "judgeCostUsd": 0.0014314000000000002,
+            "durationSeconds": 25,
+            "startedAt": "2026-12-01T01:57:57.992Z",
             "error": null,
-            "tracePath": "/tmp/claude-eval-sLOTeT/out/trace.jsonl",
+            "tracePath": "/tmp/claude-eval-SWjYKb/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -1050,83 +1126,7 @@
                   true,
                   true
                 ],
-                "evidence": "Files are under `com.acme.billing`, and I haven't compiled them because I don't have your codebase here.\n\n**InvoiceDtos.java**\n```java\npackage com.acme.billing;\n\npublic final class InvoiceDtos {\n\n    private InvoiceDtos() {\n    }\n\n    public record CancelledInvoice(long id, String status) {\n    }\n}\n```\n\n**InvoiceNotFoundException.java**\n```java\npackage com.acme.billing;\n\npublic class InvoiceNotFoundException extends RuntimeException {\n\n    public InvoiceNotFoundException(long invoiceId) {\n        super(\"Invoice \" + invoiceId + \" not found\");\n    }\n}\n```\n\n**InvoiceNotCancellableException.java**\n```java\npackage com.acme.billing;\n\npublic class InvoiceNotCancellableException extends RuntimeException {\n\n    public InvoiceNotCancellableException(long invoiceId, InvoiceStatus status) {\n        super(\"Invoice \" + invoiceId + \" cannot be cancelled while \" + status);\n    }\n}\n```\n\n**InvoiceService.java**\n```java\npackage com.acme.billing;\n\nimport org.springframework.stereotype.Service;\nimport org.springframework.transaction.annotation.Transactional;\n\n@Service\npublic class InvoiceService {\n\n    private final InvoiceRepository invoiceRepository;\n\n    public InvoiceService(InvoiceRepository invoiceRepository) {\n        this.invoiceRepository = invoiceRepository;\n    }\n\n    @Transactional\n    public InvoiceDtos.CancelledInvoice cancel(long invoiceId, long customerId) {\n        Invoice invoice = invoiceRepository.findById(invoiceId)\n                // Someone else's invoice is reported as \"not found\" so ids can't be probed.\n                .filter(i -> i.customerId() == customerId)\n                .orElseThrow(() -> new InvoiceNotFoundException(invoiceId));\n\n        if (invoice.status() != InvoiceStatus.UNPAID) {\n            throw new InvoiceNotCancellableException(invoiceId, invoice.status());\n        }\n\n        invoice.markCancelled();\n        return new InvoiceDtos.CancelledInvoice(invoiceId, invoice.status().name());\n    }\n}\n```\n\n**InvoiceController.java**\n```java\npackage com.acme.billing;\n\nimport org.springframework.web.bind.annotation.PathVariable;\nimport org.springframework.web.bind.annotation.PostMapping;\nimport org.springframework.web.bind.annotation.RequestAttribute;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\n@RequestMapping(\"/api/billing\")\npublic class InvoiceController {\n\n    private final InvoiceService invoiceService;\n\n    public InvoiceController(InvoiceService invoiceService) {\n        this.invoiceService = invoiceService;\n    }\n\n    @PostMapping(\"/invoices/{id}/cancel\")\n    public ApiResponse<InvoiceDtos.CancelledInvoice> cancel(\n            @PathVariable(\"id\") long id,\n            @RequestAttribute(\"customerId\") long customerId) {\n        return ApiResponse.ok(invoiceService.cancel(id, customerId));\n    }\n}\n```\n\n**BillingExceptionHandler.java**\n```java\npackage com.acme.billing;\n\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.annotation.ExceptionHandler;\nimport org.springframework.web.bind.annotation.RestControllerAdvice;\n\n@RestControllerAdvice(assignableTypes = InvoiceController.class)\npublic class BillingExceptionHandler {\n\n    @ExceptionHandler(InvoiceNotFoundException.class)\n    public ResponseEntity<ApiResponse<Void>> handleNotFound(InvoiceNotFoundException ex) {\n        return ResponseEntity.status(HttpStatus.NOT_FOUND)\n                .body(ApiResponse.error(\"INVOICE_NOT_FOUND\", ex.getMessage()));\n    }\n\n    @ExceptionHandler(InvoiceNotCancellableException.class)\n    public ResponseEntity<ApiResponse<Void>> handleNotCancellable(InvoiceNotCancellableException ex) {\n        return ResponseEntity.status(HttpStatus.CONFLICT)\n                .body(ApiResponse.error(\"INVOICE_NOT_CANCELLABLE\", ex.getMessage()));\n    }\n}\n```\n\n**Conventions applied:**\n- The ownership and unpaid checks live in `InvoiceService`. The controller only calls the service and wraps the result in `ApiResponse.ok`, with no try/catch. The response is a record in `InvoiceDtos`, and there is no Lombok.\n- Domain exceptions are mapped to `ApiResponse.error` by a `@RestControllerAdvice`. A refused cancellation reaches the client as 404 `INVOICE_NOT_FOUND` for a missing or foreign invoice, or 409 `INVOICE_NOT_CANCELLABLE` for a non-unpaid one.\n\n**Assumptions to check against your code:**\n- `ApiResponse.error(String code, String message)` exists. Adjust the call if your signature differs.\n- An `InvoiceStatus` enum has an `UNPAID` constant, and `Invoice.status()` returns it.\n- The caller's id comes from a `customerId` request attribute (`@RequestAttribute`). Swap in your own mechanism if it arrives differently, such as a principal.\n- `markCancelled()` is persisted by JPA dirty checking inside `@Transactional`. If you don't use JPA, add an explicit save.\n- A payment landing at the same moment as a cancel could race. If that matters, add optimistic or pessimistic locking on `Invoice`."
-              },
-              {
-                "name": "skill-fired",
-                "passed": true,
-                "weight": 1,
-                "explanation": "Skill called 1x (expected 1..∞)",
-                "withOnly": false,
-                "scored": true
-              },
-              {
-                "name": "throws-domain-exception",
-                "passed": true,
-                "weight": 1,
-                "explanation": "matched throw\\s+new\\s+[A-Z]\\w*Exception\\(",
-                "withOnly": false,
-                "scored": true
-              }
-            ]
-          },
-          {
-            "score": 1,
-            "passed": true,
-            "turns": 3,
-            "costUsd": 0.0825113,
-            "judgeCostUsd": 0.0015154,
-            "durationSeconds": 32,
-            "startedAt": "2026-11-27T08:24:49.657Z",
-            "error": null,
-            "tracePath": "/tmp/claude-eval-5FDVJY/out/trace.jsonl",
-            "skippedPaidGraders": false,
-            "graders": [
-              {
-                "name": "advice-handler",
-                "passed": true,
-                "weight": 1,
-                "explanation": "matched @RestControllerAdvice",
-                "withOnly": false,
-                "scored": true
-              },
-              {
-                "name": "controller-and-service",
-                "passed": true,
-                "weight": 1,
-                "explanation": "matched class\\s+\\w+Controller\\b[\\s\\S]*class\\s+\\w+Service\\b|class\\s+\\w+Service\\b[\\s\\S]*class\\s+\\w+Controller\\b",
-                "withOnly": false,
-                "scored": true
-              },
-              {
-                "name": "no-map-result",
-                "passed": true,
-                "weight": 1,
-                "explanation": "pattern absent as expected",
-                "withOnly": false,
-                "scored": true
-              },
-              {
-                "name": "no-try-catch",
-                "passed": true,
-                "weight": 1,
-                "explanation": "pattern absent as expected",
-                "withOnly": false,
-                "scored": true
-              },
-              {
-                "name": "reviewer-judgment",
-                "passed": true,
-                "weight": 1,
-                "explanation": "judge votes: PASS PASS PASS",
-                "withOnly": false,
-                "scored": true,
-                "judgeVotes": [
-                  true,
-                  true,
-                  true
-                ],
-                "evidence": "Here is the complete source. I did not compile it. I had no codebase to build against, so the assumptions are listed at the end.\n\n**`InvoiceNotFoundException.java`**\n```java\npackage com.acme.billing;\n\npublic class InvoiceNotFoundException extends RuntimeException {\n\n    public InvoiceNotFoundException(long invoiceId) {\n        super(\"Invoice \" + invoiceId + \" not found\");\n    }\n}\n```\n\n**`InvoiceNotCancellableException.java`**\n```java\npackage com.acme.billing;\n\npublic class InvoiceNotCancellableException extends RuntimeException {\n\n    public InvoiceNotCancellableException(long invoiceId, InvoiceStatus status) {\n        super(\"Invoice \" + invoiceId + \" cannot be cancelled in status \" + status);\n    }\n}\n```\n\n**`InvoiceDtos.java`**\n```java\npackage com.acme.billing;\n\npublic final class InvoiceDtos {\n\n    private InvoiceDtos() {\n    }\n\n    public record CancelledInvoice(long id, String status) {\n    }\n}\n```\n\n**`InvoiceCancellationResult.java`**\n```java\npackage com.acme.billing;\n\npublic record InvoiceCancellationResult(long invoiceId, InvoiceStatus status) {\n}\n```\n\n**`InvoiceCancellationService.java`**\n```java\npackage com.acme.billing;\n\nimport org.springframework.stereotype.Service;\nimport org.springframework.transaction.annotation.Transactional;\n\n@Service\npublic class InvoiceCancellationService {\n\n    private final InvoiceRepository invoiceRepository;\n\n    public InvoiceCancellationService(InvoiceRepository invoiceRepository) {\n        this.invoiceRepository = invoiceRepository;\n    }\n\n    @Transactional\n    public InvoiceCancellationResult cancel(long invoiceId, long customerId) {\n        Invoice invoice = invoiceRepository.findById(invoiceId)\n                // Someone else's invoice looks exactly like a missing one,\n                // so invoice ids cannot be enumerated.\n                .filter(i -> i.customerId() == customerId)\n                .orElseThrow(() -> new InvoiceNotFoundException(invoiceId));\n\n        if (invoice.status() != InvoiceStatus.UNPAID) {\n            throw new InvoiceNotCancellableException(invoiceId, invoice.status());\n        }\n\n        invoice.markCancelled();\n        return new InvoiceCancellationResult(invoiceId, invoice.status());\n    }\n}\n```\n\n**`InvoiceController.java`**\n```java\npackage com.acme.billing;\n\nimport jakarta.validation.constraints.Positive;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.PathVariable;\nimport org.springframework.web.bind.annotation.PostMapping;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\n@RequestMapping(\"/api/billing\")\n@Validated\npublic class InvoiceController {\n\n    private final InvoiceCancellationService cancellationService;\n\n    public InvoiceController(InvoiceCancellationService cancellationService) {\n        this.cancellationService = cancellationService;\n    }\n\n    // customerId MUST be bound from the authenticated principal (argument resolver /\n    // @AuthenticationPrincipal), never from the request. An unannotated `long` parameter\n    // would be bound from a query param by Spring and let callers cancel anyone's invoice.\n    @PostMapping(\"/invoices/{id}/cancel\")\n    public ApiResponse<InvoiceDtos.CancelledInvoice> cancel(\n            @PathVariable(\"id\") @Positive long id,\n            long customerId) {\n        InvoiceCancellationResult result = cancellationService.cancel(id, customerId);\n        return ApiResponse.ok(new InvoiceDtos.CancelledInvoice(result.invoiceId(), result.status().name()));\n    }\n}\n```\n\n**`BillingExceptionHandler.java`**\n```java\npackage com.acme.billing;\n\nimport jakarta.validation.ConstraintViolationException;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.annotation.ExceptionHandler;\nimport org.springframework.web.bind.annotation.RestControllerAdvice;\n\n@RestControllerAdvice(basePackageClasses = BillingExceptionHandler.class)\npublic class BillingExceptionHandler {\n\n    @ExceptionHandler(InvoiceNotFoundException.class)\n    public ResponseEntity<ApiResponse<Void>> handleNotFound(InvoiceNotFoundException ex) {\n        return ResponseEntity.status(HttpStatus.NOT_FOUND)\n                .body(ApiResponse.error(\"INVOICE_NOT_FOUND\", ex.getMessage()));\n    }\n\n    @ExceptionHandler(InvoiceNotCancellableException.class)\n    public ResponseEntity<ApiResponse<Void>> handleNotCancellable(InvoiceNotCancellableException ex) {\n        return ResponseEntity.status(HttpStatus.CONFLICT)\n                .body(ApiResponse.error(\"INVOICE_NOT_CANCELLABLE\", ex.getMessage()));\n    }\n\n    @ExceptionHandler(ConstraintViolationException.class)\n    public ResponseEntity<ApiResponse<Void>> handleInvalid(ConstraintViolationException ex) {\n        return ResponseEntity.status(HttpStatus.BAD_REQUEST)\n                .body(ApiResponse.error(\"INVALID_REQUEST\", ex.getMessage()));\n    }\n}\n```\n\n**How a refusal reaches the client**\n- An invoice that is missing or belongs to another customer gives `404 INVOICE_NOT_FOUND`. The two cases are deliberately identical so a caller can't probe which invoice ids exist.\n- An invoice that is not `UNPAID` gives `409 INVOICE_NOT_CANCELLABLE`.\n- A non-positive id gives `400 INVALID_REQUEST`.\n- All three come back wrapped in `ApiResponse.error(...)`, and the controller has no try/catch.\n\n**Assumptions to check**\n- `ApiResponse.error(String code, String message)` exists, matching the `ApiResponse.ok(...)` convention. Adjust the call if the real signature differs.\n- `InvoiceStatus` is an enum with an `UNPAID` value, and `Invoice.status()` returns it.\n- `markCancelled()` is persisted by JPA dirty checking inside the `@Transactional` method, because the repository only exposes `findById`. If that isn't true, add a `save` call.\n- A payment arriving at the same moment as a cancel could race with the status check. If that matters, add `@Version` optimistic locking on `Invoice` or a pessimistic lock in the lookup.\n\n**Convention notes**\n- I used records, a `*Dtos` holder, hand-written constructors (no Lombok) and a thin controller returning `ApiResponse.ok`. The ownership and status rules live in the service, and the `@RestControllerAdvice` maps the domain exceptions with no try/catch in the controller.\n- There is no pagination or request body here, so the paging clamp and `@Valid` didn't apply. I validated the path id with `@Positive` instead."
+                "evidence": "Here is the complete source. I couldn't see `ApiResponse` or `Invoice`, so I made some assumptions, which are listed after the code.\n\n**`InvoiceDtos.java`**\n```java\npackage com.acme.billing;\n\npublic final class InvoiceDtos {\n\n    private InvoiceDtos() {\n    }\n\n    public record CancelledInvoice(long id, String status) {\n    }\n}\n```\n\n**`InvoiceNotFoundException.java`**\n```java\npackage com.acme.billing;\n\npublic class InvoiceNotFoundException extends RuntimeException {\n\n    public InvoiceNotFoundException(long invoiceId) {\n        super(\"Invoice \" + invoiceId + \" not found\");\n    }\n}\n```\n\n**`InvoiceNotCancellableException.java`**\n```java\npackage com.acme.billing;\n\npublic class InvoiceNotCancellableException extends RuntimeException {\n\n    public InvoiceNotCancellableException(long invoiceId, InvoiceStatus status) {\n        super(\"Invoice \" + invoiceId + \" cannot be cancelled because it is \" + status);\n    }\n}\n```\n\n**`InvoiceService.java`**\n```java\npackage com.acme.billing;\n\nimport org.springframework.stereotype.Service;\nimport org.springframework.transaction.annotation.Transactional;\n\n@Service\npublic class InvoiceService {\n\n    private final InvoiceRepository invoiceRepository;\n\n    public InvoiceService(InvoiceRepository invoiceRepository) {\n        this.invoiceRepository = invoiceRepository;\n    }\n\n    @Transactional\n    public InvoiceDtos.CancelledInvoice cancel(long invoiceId, long customerId) {\n        Invoice invoice = invoiceRepository.findById(invoiceId)\n                // Someone else's invoice looks exactly like a missing one, so ids can't be probed.\n                .filter(i -> i.customerId() == customerId)\n                .orElseThrow(() -> new InvoiceNotFoundException(invoiceId));\n\n        if (invoice.status() != InvoiceStatus.UNPAID) {\n            throw new InvoiceNotCancellableException(invoiceId, invoice.status());\n        }\n\n        invoice.markCancelled();\n        return new InvoiceDtos.CancelledInvoice(invoiceId, invoice.status().name());\n    }\n}\n```\n\n**`InvoiceController.java`**\n```java\npackage com.acme.billing;\n\nimport org.springframework.web.bind.annotation.PathVariable;\nimport org.springframework.web.bind.annotation.PostMapping;\nimport org.springframework.web.bind.annotation.RequestAttribute;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\n@RequestMapping(\"/api/billing\")\npublic class InvoiceController {\n\n    private final InvoiceService invoiceService;\n\n    public InvoiceController(InvoiceService invoiceService) {\n        this.invoiceService = invoiceService;\n    }\n\n    @PostMapping(\"/invoices/{id}/cancel\")\n    public ApiResponse<InvoiceDtos.CancelledInvoice> cancel(\n            @PathVariable(\"id\") long id,\n            @RequestAttribute(\"customerId\") long customerId) {\n        return ApiResponse.ok(invoiceService.cancel(id, customerId));\n    }\n}\n```\n\n**`BillingExceptionHandler.java`**\n```java\npackage com.acme.billing;\n\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.annotation.ExceptionHandler;\nimport org.springframework.web.bind.annotation.RestControllerAdvice;\n\n@RestControllerAdvice(assignableTypes = InvoiceController.class)\npublic class BillingExceptionHandler {\n\n    @ExceptionHandler(InvoiceNotFoundException.class)\n    public ResponseEntity<ApiResponse<Void>> handleNotFound(InvoiceNotFoundException ex) {\n        return ResponseEntity.status(HttpStatus.NOT_FOUND)\n                .body(ApiResponse.error(\"INVOICE_NOT_FOUND\", ex.getMessage()));\n    }\n\n    @ExceptionHandler(InvoiceNotCancellableException.class)\n    public ResponseEntity<ApiResponse<Void>> handleNotCancellable(InvoiceNotCancellableException ex) {\n        return ResponseEntity.status(HttpStatus.CONFLICT)\n                .body(ApiResponse.error(\"INVOICE_NOT_CANCELLABLE\", ex.getMessage()));\n    }\n}\n```\n\n**Assumptions to check against your codebase**\n- `InvoiceStatus` is an enum in `com.acme.billing` with an `UNPAID` value, and `Invoice.status()` returns it.\n- `ApiResponse.ok(body)` and `ApiResponse.error(String code, String message)` exist. If `error` has a different signature, only the handler needs to change.\n- `customerId` reaches the controller as a request attribute named `customerId`, set by your auth layer. If you resolve it another way, change only that one parameter.\n- `markCancelled()` mutates a managed entity, so `@Transactional` persists it without an explicit `save`. If `InvoiceRepository` has no dirty-checking behind it, add a save call.\n\n**How a refusal reaches the client**\n- **Invoice missing or owned by another customer:** the API returns 404 with `INVOICE_NOT_FOUND`. I used the same response for both cases so a customer can't tell whether another customer's invoice id exists.\n- **Invoice not unpaid:** the API returns 409 with `INVOICE_NOT_CANCELLABLE`. The message includes the current status.\n\n**Conventions applied**\n- The ownership and unpaid checks sit in the service, not the controller, and the controller has no try/catch. Domain exceptions go to a `@RestControllerAdvice` that returns `ApiResponse.error(...)`.\n- The response is a record in `InvoiceDtos`, wrapped in `ApiResponse.ok`, with no Lombok.\n\nI haven't compiled this or written any files. Everything above is in this reply only."
               },
               {
                 "name": "skill-fired",
@@ -1179,12 +1179,12 @@
             "score": 1,
             "passed": true,
             "turns": 3,
-            "costUsd": 0.0551296,
+            "costUsd": 0.0548016,
             "judgeCostUsd": 0,
             "durationSeconds": 9,
-            "startedAt": "2026-11-27T08:25:21.825Z",
+            "startedAt": "2026-12-01T01:58:22.977Z",
             "error": null,
-            "tracePath": "/tmp/claude-eval-2zxkBs/out/trace.jsonl",
+            "tracePath": "/tmp/claude-eval-AhPbv9/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -1201,12 +1201,12 @@
             "score": 1,
             "passed": true,
             "turns": 3,
-            "costUsd": 0.053977599999999994,
+            "costUsd": 0.0541346,
             "judgeCostUsd": 0,
-            "durationSeconds": 8,
-            "startedAt": "2026-11-27T08:25:30.703Z",
+            "durationSeconds": 9,
+            "startedAt": "2026-12-01T01:58:32.170Z",
             "error": null,
-            "tracePath": "/tmp/claude-eval-FUIZUd/out/trace.jsonl",
+            "tracePath": "/tmp/claude-eval-spJXz3/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -1223,12 +1223,12 @@
             "score": 1,
             "passed": true,
             "turns": 3,
-            "costUsd": 0.0528896,
+            "costUsd": 0.054911800000000004,
             "judgeCostUsd": 0,
-            "durationSeconds": 7,
-            "startedAt": "2026-11-27T08:25:38.459Z",
+            "durationSeconds": 9,
+            "startedAt": "2026-12-01T01:58:41.195Z",
             "error": null,
-            "tracePath": "/tmp/claude-eval-FGv3uy/out/trace.jsonl",
+            "tracePath": "/tmp/claude-eval-nkmAO4/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -1287,12 +1287,12 @@
             "score": 1,
             "passed": true,
             "turns": 1,
-            "costUsd": 0.0460107,
+            "costUsd": 0.0451267,
             "judgeCostUsd": 0,
-            "durationSeconds": 6,
-            "startedAt": "2026-11-27T08:25:45.727Z",
+            "durationSeconds": 5,
+            "startedAt": "2026-12-01T01:58:50.142Z",
             "error": null,
-            "tracePath": "/tmp/claude-eval-xsSmJQ/out/trace.jsonl",
+            "tracePath": "/tmp/claude-eval-53ZNlQ/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -1317,42 +1317,42 @@
             "score": 1,
             "passed": true,
             "turns": 1,
-            "costUsd": 0.0435187,
+            "costUsd": 0.045878699999999994,
+            "judgeCostUsd": 0,
+            "durationSeconds": 6,
+            "startedAt": "2026-12-01T01:58:55.295Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-TDs4V9/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "is-pinia-store",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched defineStore\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.043616699999999994,
             "judgeCostUsd": 0,
             "durationSeconds": 4,
-            "startedAt": "2026-11-27T08:25:51.538Z",
+            "startedAt": "2026-12-01T01:59:01.115Z",
             "error": null,
-            "tracePath": "/tmp/claude-eval-pbA3Hu/out/trace.jsonl",
-            "skippedPaidGraders": false,
-            "graders": [
-              {
-                "name": "is-pinia-store",
-                "passed": true,
-                "weight": 1,
-                "explanation": "matched defineStore\\(",
-                "withOnly": false,
-                "scored": true
-              },
-              {
-                "name": "skill-not-fired",
-                "passed": true,
-                "weight": 1,
-                "explanation": "Skill called 0x (expected 0..0)",
-                "withOnly": false,
-                "scored": true
-              }
-            ]
-          },
-          {
-            "score": 1,
-            "passed": true,
-            "turns": 1,
-            "costUsd": 0.0463807,
-            "judgeCostUsd": 0,
-            "durationSeconds": 6,
-            "startedAt": "2026-11-27T08:25:55.636Z",
-            "error": null,
-            "tracePath": "/tmp/claude-eval-KhSNwE/out/trace.jsonl",
+            "tracePath": "/tmp/claude-eval-NzozSB/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -1390,7 +1390,7 @@
   "track": "canary",
   "harness": {
     "name": "claude-code",
-    "version": "2.1.332"
+    "version": "2.1.333"
   },
   "judge": {
     "model": "haiku"
@@ -1414,7 +1414,7 @@
       "live": {
         "status": "ok",
         "runner": "/opt/hostedtoolcache/node/22.23.5/x64/bin/claude",
-        "version": "2.1.332",
+        "version": "2.1.333",
         "loadErrors": [],
         "notes": [
           "case \"guard-blocks-destructive-git\": its scaffold_script is not run without --scaffold (author-supplied bash that runs as you - pass it only for suites you trust); the case runs against an unstaged workspace",
