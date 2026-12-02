@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "source": "sdk-tools.d.ts",
+  "from": "2.1.332",
+  "to": "2.1.334",
+  "tools": {
+    "from": 44,
+    "to": 44
+  },
+  "changes": [
+    {
+      "tool": "Grep",
+      "decl": "GrepInput",
+      "side": "input",
+      "class": "instruction",
+      "kind": "description-changed",
+      "field": "type",
+      "before": "File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than include for standard file types.",
+      "after": "File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than glob for standard file types.",
+      "display": "Grep.type"
+    },
+    {
+      "tool": "AskUserQuestion",
+      "decl": "AskUserQuestionOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "description-changed",
+      "field": "annotations.[k: string].unanswered",
+      "before": "How the question went unanswered: 'skipped' (the user skipped it), 'replied_in_chat' (the user sent a chat message instead), or 'dismissed' (the user closed the card). The model does not see this field; put the text it should read in `answers`. Absent when the question was answered, and also when the answering client did not report it (in a session that does not advertise ask_user_question_unanswered_v1, from an older client, or in an older transcript): then only the text in `answers` says how it ended. Treat any other value as absent.",
+      "after": "How the question went unanswered: 'skipped' (the user skipped it), 'replied_in_chat' (the user sent a chat message instead), or 'dismissed' (the user closed the card). With 'skipped', or with the text '[No preference]' in `answers`, the model reads that the question got no answer; it does not see the other values, so put the text it should read in `answers`. Absent when the question was answered, and also when the answering client did not report it (in a session that does not advertise ask_user_question_unanswered_v1, from an older client, or in an older transcript): then only the text in `answers` says how it ended. Treat any other value as absent.",
+      "display": "AskUserQuestion.annotations.[k: string].unanswered"
+    },
+    {
+      "tool": "Bash",
+      "decl": "BashOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-added",
+      "field": "gitOperation.pr.changed",
+      "type": "boolean",
+      "optional": true,
+      "after": "false when gh answered that it had nothing to do (the PR already was merged, queued, closed, open, ready or draft), so the command did not perform the action; absent otherwise",
+      "nested": 0,
+      "display": "Bash.gitOperation.pr.changed"
+    },
+    {
+      "tool": "NotebookEdit",
+      "decl": "NotebookEditOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-added",
+      "field": "old_cell_type",
+      "type": "\"code\" | \"markdown\" | \"raw\"",
+      "optional": true,
+      "after": "The type that the cell had (replace/delete only). A type that nbformat does not define counts as raw.",
+      "nested": 0,
+      "display": "NotebookEdit.old_cell_type"
+    },
+    {
+      "tool": "Projects",
+      "decl": "ProjectsOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-removed",
+      "field": "{method=project_info}.local_file",
+      "type": "string",
+      "optional": true,
+      "before": "",
+      "nested": 0,
+      "display": "Projects.{method=project_info}.local_file"
+    }
+  ],
+  "summary": {
+    "from": "2.1.332",
+    "to": "2.1.334",
+    "headline": "Claude Code 2.1.334 changed the instructions of 1 built-in tool (Grep).",
+    "counts": {
+      "instruction": 1,
+      "capability": 0,
+      "typeOnly": 4
+    },
+    "instructionTools": [
+      "Grep"
+    ],
+    "capabilitiesAdded": 0,
+    "capabilitiesRemoved": 0,
+    "toolsAdded": [],
+    "toolsRemoved": [],
+    "items": [
+      {
+        "class": "instruction",
+        "text": "Grep: new wording for `type`"
+      }
+    ]
+  }
+}
