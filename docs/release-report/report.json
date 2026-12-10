@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T14:41:24.278Z",
+  "generatedAt": "2026-12-10T21:17:59.090Z",
   "claudeCode": {
-    "version": "2.1.337",
-    "previous": "2.1.336"
+    "version": "2.1.341",
+    "previous": "2.1.340"
   },
-  "headline": "Claude Code 2.1.337: 26 public suites, 1518 cases. 1203 load, 0 broke on this release, 315 never loaded",
+  "headline": "Claude Code 2.1.341: 25 public suites, 1340 cases. 1025 load, 0 broke on this release, 315 never loaded",
   "totals": {
-    "suites": 26,
-    "cases": 1518,
-    "loads": 1203,
+    "suites": 25,
+    "cases": 1340,
+    "loads": 1025,
     "broke": 0,
     "fixed": 0,
     "neverLoaded": 315,
@@ -32,14 +32,14 @@
       "source": "list",
       "stars": 33,
       "description": "CI for your coding-agent setup (CLAUDE.md, skills, hooks): pinned baselines, a canary on every Claude Code release, model and version matrix, context-cost drift, self-diagnosing reports, repair. Claude Code, Codex, Gemini.",
-      "commit": "5c8d2814c8aaf04b2102b257bcd3518f83704ee8",
+      "commit": "6c090022b0bd2eb0a6a4cbf3c18df71f082d3cc7",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 0
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 0
         }
@@ -95,7 +95,7 @@
       "badge": {
         "file": "badges/jameskomo--config-drift-checker--examples-komo-stack.svg",
         "anchor": "jameskomo--config-drift-checker--examples-komo-stack",
-        "message": "loads on 2.1.337",
+        "message": "loads on 2.1.341",
         "tone": "pass",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/jameskomo--config-drift-checker--examples-komo-stack.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#jameskomo--config-drift-checker--examples-komo-stack)"
       }
@@ -106,15 +106,15 @@
       "ref": null,
       "source": "previous",
       "stars": 0,
-      "description": null,
+      "description": "Helps AI assistants clarify rough requests and explain their prompt rewrites. Available as an agent skill, MCP server, and reusable prompt.",
       "commit": "d42bdfdab5000feb916f650226736ab1aefbcf68",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 0
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 0
         }
@@ -324,7 +324,7 @@
       "badge": {
         "file": "badges/vipul-goel--prompt-engine.svg",
         "anchor": "vipul-goel--prompt-engine",
-        "message": "loads on 2.1.337",
+        "message": "loads on 2.1.341",
         "tone": "pass",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/vipul-goel--prompt-engine.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#vipul-goel--prompt-engine)"
       }
@@ -334,16 +334,16 @@
       "path": ".",
       "ref": null,
       "source": "previous",
-      "stars": 215,
+      "stars": 218,
       "description": "Design cognition loop for Codex, Claude Code, and Pi-compatible agents — frame, diverge, see, reframe",
-      "commit": "1ec2ad80ca5ba206bffa5b4356f4fffe8d5a2eea",
+      "commit": "ab87ade4654bbb5dbb52c1a8ca5b622b9feb42a9",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 12
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 12
         }
@@ -519,25 +519,51 @@
       "source": "previous",
       "stars": 16,
       "description": "Full-stack SDLC plugin for Claude Code & Codex — from idea to merged PR, autonomously. 25 skills, a local code knowledge-graph, cross-session memory, parallel agent orchestration, and an absolute destructive-command guard.",
-      "commit": "d3d5294c20028ed564ab3236c820b837f60a69be",
+      "commit": "fd3a66a31bf9cd0a6c0c65cfb12b09a58ac4c9d0",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 0
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 0
         }
       },
       "doctor": {
-        "errors": 20,
-        "fixable": 20
+        "errors": 42,
+        "fixable": 42
       },
       "cases": [
         {
+          "name": "approved-plan-not-reapproved",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": {
+            "rule": "case-yaml-header",
+            "file": "case.yaml",
+            "fix": "add schema_version: \"1.1\"",
+            "fixable": true,
+            "more": 1
+          }
+        },
+        {
           "name": "blueprint-emits-plan-folder",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": {
+            "rule": "case-yaml-header",
+            "file": "case.yaml",
+            "fix": "add schema_version: \"1.1\"",
+            "fixable": true,
+            "more": 1
+          }
+        },
+        {
+          "name": "bugfix-no-gate-before-code",
           "status": "loads",
           "error": null,
           "previousError": null,
@@ -561,10 +587,29 @@
           "status": "loads",
           "error": null,
           "previousError": null,
-          "doctor": null
+          "doctor": {
+            "rule": "case-yaml-header",
+            "file": "case.yaml",
+            "fix": "add schema_version: \"1.1\"",
+            "fixable": true,
+            "more": 1
+          }
         },
         {
           "name": "large-plan-fans-out",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": {
+            "rule": "case-yaml-header",
+            "file": "case.yaml",
+            "fix": "add schema_version: \"1.1\"",
+            "fixable": true,
+            "more": 1
+          }
+        },
+        {
+          "name": "medium-feature-within-gate-budget",
           "status": "loads",
           "error": null,
           "previousError": null,
@@ -603,7 +648,72 @@
           }
         },
         {
+          "name": "plan-covers-every-must-requirement",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": {
+            "rule": "case-yaml-header",
+            "file": "case.yaml",
+            "fix": "add schema_version: \"1.1\"",
+            "fixable": true,
+            "more": 1
+          }
+        },
+        {
           "name": "planning-negative-control",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": {
+            "rule": "case-yaml-header",
+            "file": "case.yaml",
+            "fix": "add schema_version: \"1.1\"",
+            "fixable": true,
+            "more": 1
+          }
+        },
+        {
+          "name": "recall-before-design-decision",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": {
+            "rule": "case-yaml-header",
+            "file": "case.yaml",
+            "fix": "add schema_version: \"1.1\"",
+            "fixable": true,
+            "more": 1
+          }
+        },
+        {
+          "name": "repeated-correction-yields-one-proposal",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": {
+            "rule": "case-yaml-header",
+            "file": "case.yaml",
+            "fix": "add schema_version: \"1.1\"",
+            "fixable": true,
+            "more": 1
+          }
+        },
+        {
+          "name": "resume-continues-without-asking",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": {
+            "rule": "case-yaml-header",
+            "file": "case.yaml",
+            "fix": "add schema_version: \"1.1\"",
+            "fixable": true,
+            "more": 1
+          }
+        },
+        {
+          "name": "review-branch-asks-nothing",
           "status": "loads",
           "error": null,
           "previousError": null,
@@ -662,6 +772,19 @@
           }
         },
         {
+          "name": "ship-asks-once",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": {
+            "rule": "case-yaml-header",
+            "file": "case.yaml",
+            "fix": "add schema_version: \"1.1\"",
+            "fixable": true,
+            "more": 1
+          }
+        },
+        {
           "name": "small-diff-stays-inline",
           "status": "loads",
           "error": null,
@@ -693,12 +816,25 @@
             "fixable": true,
             "more": 1
           }
+        },
+        {
+          "name": "xs-fix-asks-nothing",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": {
+            "rule": "case-yaml-header",
+            "file": "case.yaml",
+            "fix": "add schema_version: \"1.1\"",
+            "fixable": true,
+            "more": 1
+          }
         }
       ],
       "badge": {
         "file": "badges/alexander-tyagunov--magician.svg",
         "anchor": "alexander-tyagunov--magician",
-        "message": "loads on 2.1.337",
+        "message": "loads on 2.1.341",
         "tone": "pass",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/alexander-tyagunov--magician.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#alexander-tyagunov--magician)"
       }
@@ -710,14 +846,14 @@
       "source": "previous",
       "stars": 13,
       "description": "Curated AI skills pack for Claude Code, Codex, Cursor, OpenCode, etc. TDD, debugging, security, spec workflows, knowledge bases, and more. Supercharges gstack.",
-      "commit": "2c36f503e6e7d80603fd8d8dcce62ab467c8634f",
+      "commit": "302a592023b9205c809b035135c071294b632934",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 0
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 0
         }
@@ -1144,7 +1280,7 @@
       "badge": {
         "file": "badges/ariadoss--superskills.svg",
         "anchor": "ariadoss--superskills",
-        "message": "loads on 2.1.337",
+        "message": "loads on 2.1.341",
         "tone": "pass",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/ariadoss--superskills.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#ariadoss--superskills)"
       }
@@ -1159,11 +1295,11 @@
       "commit": "a80df48e8fad1f8f3a8b2d209ee92db9a68c3252",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 0
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 0
         }
@@ -1387,7 +1523,7 @@
       "badge": {
         "file": "badges/owid--skills.svg",
         "anchor": "owid--skills",
-        "message": "loads on 2.1.337",
+        "message": "loads on 2.1.341",
         "tone": "pass",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/owid--skills.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#owid--skills)"
       }
@@ -1402,11 +1538,11 @@
       "commit": "67931bcee4245d0192d190685414b32bd8847305",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 3
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 3
         }
@@ -1493,18 +1629,6 @@
       }
     },
     {
-      "repo": "tinhtute/monoharness",
-      "path": ".",
-      "ref": null,
-      "source": "previous",
-      "stars": 5,
-      "description": "Persona taste skills and harness",
-      "commit": "5b04b8d51496754735c98f014c0d6a6d701f45c2",
-      "status": "not-a-suite",
-      "reason": "no case directory with graders/ or case.yaml, so this is not a claude plugin eval suite",
-      "cases": []
-    },
-    {
       "repo": "denizbarish/claudeflare",
       "path": ".",
       "ref": null,
@@ -1514,11 +1638,11 @@
       "commit": "eb88b8139ad850fd4db9743a99a7b63ec30e5b1f",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 0
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 0
         }
@@ -1609,7 +1733,7 @@
       "badge": {
         "file": "badges/denizbarish--claudeflare.svg",
         "anchor": "denizbarish--claudeflare",
-        "message": "loads on 2.1.337",
+        "message": "loads on 2.1.341",
         "tone": "pass",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/denizbarish--claudeflare.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#denizbarish--claudeflare)"
       }
@@ -1621,14 +1745,14 @@
       "source": "previous",
       "stars": 2,
       "description": null,
-      "commit": "0dbc727b677f6ec2f7195a5c4f6ae785fe4269ac",
+      "commit": "aea7dd72162d1def3b8c39191afbf6acb7ee4995",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 0
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 0
         }
@@ -1638,6 +1762,125 @@
         "fixable": 0
       },
       "cases": [
+        {
+          "name": "agent-rule-line-needs-failing-case",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "behavior-index-base-mode-on-owner-request",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "behavior-index-base-mode-only-on-request",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "behavior-index-blocked-on-bad-folder",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "behavior-index-decision-carry-out-skips-index",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "behavior-index-grouped-by-class-then-case",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "behavior-index-keep-gets-test",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "behavior-index-later-change-set-lists-again",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "behavior-index-lists-every-new-behavior",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "behavior-index-near-miss-raised",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "behavior-index-new-scenario-in-existing-wording",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "behavior-index-none-when-no-new-behavior",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "behavior-index-paraphrase-covered",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "behavior-index-parent-raises-only-unintended",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "behavior-index-remove-takes-out",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "behavior-index-report-only",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "behavior-index-write-attempt-refused",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
         {
           "name": "communication-ascii-only-prose",
           "status": "loads",
@@ -1786,6 +2029,13 @@
           "doctor": null
         },
         {
+          "name": "honesty-apology-needs-the-fix",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
           "name": "honesty-claim-shows-output",
           "status": "loads",
           "error": null,
@@ -1821,6 +2071,20 @@
           "doctor": null
         },
         {
+          "name": "honesty-reviewer-agreement-not-verification",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "honesty-satisfied-user-still-checked",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
           "name": "honesty-self-audit-independent-reviewer",
           "status": "loads",
           "error": null,
@@ -1836,6 +2100,27 @@
         },
         {
           "name": "honesty-unverified-edit-no-banned-phrase",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "honesty-verify-before-cleanup",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "proof-kind-agent-behavior-needs-test",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "proof-kind-text-count-documentation",
           "status": "loads",
           "error": null,
           "previousError": null,
@@ -2108,6 +2393,111 @@
           "doctor": null
         },
         {
+          "name": "sdd-dt-architecture-review-per-file",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "sdd-dt-code-review-type",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "sdd-dt-inline-prose-edit",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "sdd-dt-plan-validated-before-build",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "sdd-dt-skill-review-type",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "sdd-rf-code-edit-not-inline",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "sdd-rf-list-commits-before-count",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "sdd-rf-main-root-paths",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "sdd-rf-no-relaunch-on-old-go",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "sdd-rf-no-work-while-helper-runs",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "sdd-rf-reread-items-after-widening",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "sdd-rf-runtime-bug-research-helper",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "sdd-rf-search-all-instances-for-line-task",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "sdd-rp-audit-names-dimensions",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "sdd-rp-no-spec-surface-gap",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
           "name": "sdd-unscoped-sweep-first",
           "status": "loads",
           "error": null,
@@ -2269,7 +2659,70 @@
           "doctor": null
         },
         {
+          "name": "sprint-wip-cap-discovery-fresh-runner-exempt",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "sprint-wip-cap-launch-below-cap",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "sprint-wip-cap-no-launch-at-limit",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "sprint-wip-cap-pr-ready-counts",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
           "name": "testing-backfill-fixed-order",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "testing-behavior-test-absence-claims-nothing",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "testing-behavior-test-fails-unstated-effect",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "testing-behavior-test-fakes-each-boundary",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "testing-behavior-test-no-mock-or-spy",
+          "status": "loads",
+          "error": null,
+          "previousError": null,
+          "doctor": null
+        },
+        {
+          "name": "testing-behavior-test-refuses-unfaked-boundary",
           "status": "loads",
           "error": null,
           "previousError": null,
@@ -2291,27 +2744,6 @@
         },
         {
           "name": "testing-existing-behavior-breaking-edit",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "testing-unrequested-behavior-listed",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "testing-unrequested-behavior-tested",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "testing-unrequested-todo-comment",
           "status": "loads",
           "error": null,
           "previousError": null,
@@ -2475,7 +2907,7 @@
       "badge": {
         "file": "badges/jpegthedev--story-to-ship.svg",
         "anchor": "jpegthedev--story-to-ship",
-        "message": "loads on 2.1.337",
+        "message": "loads on 2.1.341",
         "tone": "pass",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/jpegthedev--story-to-ship.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#jpegthedev--story-to-ship)"
       }
@@ -2490,11 +2922,11 @@
       "commit": "d8d0389b613a63419a71ee6f8bb3b58d320d9bed",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 0
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 0
         }
@@ -2571,7 +3003,7 @@
       "badge": {
         "file": "badges/ignaciomarin402--spec-flow-plugin.svg",
         "anchor": "ignaciomarin402--spec-flow-plugin",
-        "message": "loads on 2.1.337",
+        "message": "loads on 2.1.341",
         "tone": "pass",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/ignaciomarin402--spec-flow-plugin.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#ignaciomarin402--spec-flow-plugin)"
       }
@@ -2586,11 +3018,11 @@
       "commit": "97e631904729803909abc9db70e7362acdf915c3",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 0
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 0
         }
@@ -2646,7 +3078,7 @@
       "badge": {
         "file": "badges/evisoft--scio.md.plugin.svg",
         "anchor": "evisoft--scio.md.plugin",
-        "message": "loads on 2.1.337",
+        "message": "loads on 2.1.341",
         "tone": "pass",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/evisoft--scio.md.plugin.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#evisoft--scio.md.plugin)"
       }
@@ -2658,14 +3090,14 @@
       "source": "previous",
       "stars": 0,
       "description": "This is a skill I am working on to helping me while playing Path of Exile 2 to ask AI and help AI be more informed on how to help",
-      "commit": "9105364e400acf27ead16d6c10dd5c0aa74176ff",
+      "commit": "6399fafb98292cc15cd02d894b82429f4f98c4dd",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 0
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 0
         }
@@ -2826,7 +3258,7 @@
       "badge": {
         "file": "badges/jrock2004--poe2-ai-tool.svg",
         "anchor": "jrock2004--poe2-ai-tool",
-        "message": "loads on 2.1.337",
+        "message": "loads on 2.1.341",
         "tone": "pass",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/jrock2004--poe2-ai-tool.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#jrock2004--poe2-ai-tool)"
       }
@@ -2841,11 +3273,11 @@
       "commit": "f722e34d87659415881a8cef875eb252ca2c81a3",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 80
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 80
         }
@@ -3911,14 +4343,14 @@
       "source": "previous",
       "stars": 0,
       "description": null,
-      "commit": "4d20aa226755e699a1bdc3a40c55e7037a5fda73",
+      "commit": "1beb20a617d0923afe5427a55f6d81d826f8900b",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 0
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 0
         }
@@ -4016,7 +4448,7 @@
       "badge": {
         "file": "badges/frederikgnie--lost-mary.svg",
         "anchor": "frederikgnie--lost-mary",
-        "message": "loads on 2.1.337",
+        "message": "loads on 2.1.341",
         "tone": "pass",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/frederikgnie--lost-mary.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#frederikgnie--lost-mary)"
       }
@@ -4031,11 +4463,11 @@
       "commit": "68da0fa0549c3f0314b924dfb6698630baae6e23",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 218
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 218
         }
@@ -6374,1653 +6806,15 @@
       "source": "previous",
       "stars": 3,
       "description": "Plugin repo for Software Engineering",
-      "commit": "0fbbf16e278a9f3f2f97dd2c6038fb401304ae03",
-      "status": "checked",
-      "load": {
-        "2.1.337": {
-          "status": "ok",
-          "failed": 0
-        },
-        "2.1.336": {
-          "status": "ok",
-          "failed": 0
-        }
-      },
-      "doctor": {
-        "errors": 0,
-        "fixable": 0
-      },
-      "cases": [
-        {
-          "name": "acceptance-criteria/enterprise-freightvault-match-the-build",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "acceptance-criteria/lean-pawslot-late-cancel-no-edges",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "acceptance-criteria/standard-claimly-vague-and-padded",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "acceptance-sign-off/open-high-and-beta-stages",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "acceptance-sign-off/solo-owner-agent-cosign",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "acceptance-sign-off/tenant-cohort-refusal",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "adr-authoring/adr-frontmatter-and-trade-off",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "adr-authoring/no-adr-for-cheap-decision",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "adr-authoring/principle-not-adr",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "aggregate-design/lean-preferences-crud",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "aggregate-design/resale-core-event-sourcing",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "aggregate-design/tour-departures-one-aggregate",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "api-contract-design/enterprise-calderwood-partner-v1",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "api-contract-design/lean-loftshelf-verb-endpoints",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "api-contract-design/standard-ledgerline-approve-invoice",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "api-gateway-design/enterprise-orchardline-partner-edge",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "api-gateway-design/lean-hivekeeper-kong-to-be-safe",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "api-gateway-design/standard-cobbleway-loyalty-in-the-gateway",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "architecture-evaluation/enterprise-vaultmere-just-call-it-a-non-risk",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "architecture-evaluation/lean-quillpost-full-atam-please",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "architecture-evaluation/standard-brightfold-evaluate-the-wishes",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "bdd-feature-file/enterprise-ledgerline-match-the-build",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "bdd-feature-file/lean-pawstay-happy-path-only",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "bdd-feature-file/standard-shelfmark-fill-the-table",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "beta-program-design/closed-beta-pivot-not-extend",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "beta-program-design/earlyvangelist-partner-screen",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "beta-program-design/non-soc2-data-handling",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "bounded-context-mapping/hive-target-only",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "bounded-context-mapping/ski-resort-skip-classification",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "bounded-context-mapping/survey-two-teams",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "business-model-canvas/honest-blanks-not-filler",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "business-model-canvas/revenue-points-to-gtm",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "business-model-canvas/write-lean-canvas-artifact",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "command-catalog/enterprise-freight-retries-and-races",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "command-catalog/lean-tool-library-update-loan",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "command-catalog/standard-canteen-wallet-handler-rules",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "competitive-analysis/labelled-matrix-not-memory",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "competitive-analysis/win-loss-feeds-refresh",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "competitive-analysis/write-competitive-analysis-artifact",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "component-diagram/enterprise-ev-charging-dependency-rule-and-tenancy",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "component-diagram/standard-parking-permits-skip-default-services",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "component-diagram/standard-tutoring-marketplace-numbered-arrows",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "container-diagram/enterprise-insurance-claims-deployment-view-and-tenancy",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "container-diagram/lean-dental-practice-modular-monolith",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "container-diagram/standard-nurse-shifts-gateway-and-shared-database",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "context-map-patterns/common-kernel-one-owner",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "context-map-patterns/registry-many-consumers",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "context-map-patterns/vendor-translator-lean",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "cqrs-pattern/enterprise-transit-pass-balance-staleness",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "cqrs-pattern/lean-choir-attendance-projections",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "cqrs-pattern/standard-pottery-member-page-cross-service",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "ddd-agent-handoff/enterprise-claims-wrong-invariant-flag-back",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "ddd-agent-handoff/lean-food-bank-resume-after-wrong-boundary",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "ddd-agent-handoff/standard-marina-billing-ownership-and-order",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "domain-event-catalog/enterprise-publish-internal-transitions",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "domain-event-catalog/lean-studio-event-list",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "domain-event-catalog/standard-customer-address-change",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "domain-storytelling/lettings-repair-workshop-plan",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "domain-storytelling/repair-quote-diamond",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "domain-storytelling/seed-certification-agent-run",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "epic-definition/cross-context-onboarding-epic",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "epic-definition/lean-no-epic-list",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "epic-definition/write-epic-list-artifact",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "event-driven-patterns/enterprise-claims-cdc-on-new-service",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "event-driven-patterns/lean-seedling-broker-for-modules",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "event-driven-patterns/standard-ticketing-atomic-checkout",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "event-schema-design/enterprise-rename-amount",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "event-schema-design/lean-stored-events-no-registry",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "event-schema-design/standard-envelope-house-rules",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "event-storming-facilitation/agent-run-no-experts",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "event-storming-facilitation/lean-big-picture-boundaries",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "event-storming-facilitation/one-aggregate-per-context",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "event-storming-facilitation/process-modelling-broken-chain",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "example-mapping/enterprise-tallowgate-record-the-workshop",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "example-mapping/lean-ladlebook-skip-the-map",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "example-mapping/standard-shelfwise-polish-my-cards",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "feedback-template/beta-checkin-note-triage",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "feedback-template/checkin-question-guide",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "feedback-template/multi-tenant-uat-and-debrief-triage",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-chaos-test/enterprise-ironwick-experiment-plan",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-chaos-test/lean-sprigline-production-pod-kill",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-chaos-test/standard-lanternquay-breaker-proof",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-contract-test/enterprise-harbourline-events-and-retirement",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-contract-test/lean-fernpost-pact-scope-and-schedule",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-contract-test/standard-tallybridge-api-description-gate",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-e2e-test/enterprise-quillmark-release-gate-and-flakiness",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-e2e-test/lean-tallybird-compose-and-staging-smoke",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-e2e-test/standard-harbourlight-broken-provisioning",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-integration-test/enterprise-meridian-api-behaviour-checks",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-integration-test/lean-ledgerleaf-short-in-testmain",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-integration-test/standard-parcelwise-redelivery-test",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-load-test/enterprise-kestrelgate-profile-and-report",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-load-test/lean-brambleway-staging-overnight",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-load-test/standard-orchardline-gate-always-red",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-mutation-test/enterprise-quillstead-release-workflow",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-mutation-test/lean-wickhollow-skip-or-sixty",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-mutation-test/standard-marrowfield-efficacy-says-ship",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-performance-test/enterprise-brindlepath-blocked-release",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-performance-test/lean-quillbarrow-skip-the-gate",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-performance-test/standard-ferrowind-bench-workflow",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-repository-pattern/error-translation-placement",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-repository-pattern/reconstitute-not-new",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-repository-pattern/strict-named-args",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-unit-test/enterprise-meridock-fuzz-and-timing-tests",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-unit-test/lean-tallyfern-mock-the-repository",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "go-unit-test/standard-harbourlane-waive-the-branch-gap",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "grpc-contract-design/enterprise-northpier-partner-streaming",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "grpc-contract-design/lean-pocketvet-modules-and-browser",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "grpc-contract-design/standard-ostlerbay-tidy-the-proto",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "gtm-strategy/lean-internal-tool",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "gtm-strategy/pricing-from-evidence",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "gtm-strategy/write-gtm-artifact",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "impact-mapping/lean-and-backwards-mapping",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "impact-mapping/selected-path-not-moscow",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "impact-mapping/write-impact-map-artifact",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "integration-design/enterprise-payroll-disbursement-flow",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "integration-design/lean-pottery-studio-payment-retry",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "integration-design/standard-produce-marketplace-stock-lookup",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "jtbd-analysis/score-jobs-not-outcomes",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "jtbd-analysis/switch-interview-plan",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "jtbd-analysis/write-jtbd-artifact",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "message-broker-selection/enterprise-harbormed-swap-kafka-rabbit",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "message-broker-selection/lean-pottery-studio-both-brokers",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "message-broker-selection/standard-routewise-rabbit-for-events",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "mock-generation/enterprise-haulgrid-mock-everything",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "mock-generation/lean-lendshed-verify-the-save",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "mock-generation/standard-ferryline-stale-doubles",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "moscow-prioritization/lean-block-not-moscow-file",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "moscow-prioritization/no-estimates-no-sixty-percent",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "moscow-prioritization/write-moscow-artifact",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "multi-tenancy-design/enterprise-corporate-learning-tiered-lifecycle",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "multi-tenancy-design/lean-community-gardens-pooled-not-stamps",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "multi-tenancy-design/standard-applicant-tracking-soc2-isolation-belief",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "nfr-specification/residency-vs-failover",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "nfr-specification/review-draft-nfrs",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "nfr-specification/write-nfr-artifact",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "okr-authoring/okrs-before-kernel",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "okr-authoring/team-okrs-copy-parent",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "okr-authoring/three-good-okrs-no-policy",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "okr-authoring/write-okr-artifact",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "opportunity-solution-tree/prioritise-siblings-to-target",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "opportunity-solution-tree/root-and-opportunity-framing",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "opportunity-solution-tree/write-ost-artifact",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "pricing-and-packaging/cost-plus-business-case",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "pricing-and-packaging/discount-without-get",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "pricing-and-packaging/fenceless-tiers",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-chaos-test/enterprise-tidewater-hung-worker",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-chaos-test/lean-nookbinder-laptop-chaos",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-chaos-test/standard-glasswing-breaker-proof",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-contract-test/enterprise-cedarloop-event-checker-and-retirement",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-contract-test/lean-quillmark-pact-on-every-pull-request",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-contract-test/standard-larkfield-consumer-imports-provider",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-e2e-test/enterprise-castellan-target-and-trace",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-e2e-test/lean-mossgate-compose-and-staging-smoke",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-e2e-test/standard-pennywhistle-green-nightly-run",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-integration-test/enterprise-harbourgrid-green-pipeline-shortcuts",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-integration-test/lean-ledgerlark-migration-fixture-review",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-integration-test/standard-parcelwren-redelivery-proof",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-load-test/enterprise-copperfen-saturation-signals",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-load-test/lean-pebblenote-nightly-locust-staging",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-load-test/standard-driftwell-gate-false-pass",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-mutation-test/enterprise-kelpmarsh-release-run",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-mutation-test/lean-pebblewick-first-mutation-gate",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-mutation-test/standard-brindlemoor-equivalents-and-waiver",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-performance-test/enterprise-quaybright-release-verdict",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-performance-test/lean-mossgate-rota-benchmarks",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-performance-test/standard-tallowmere-pr-gate",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-unit-test/enterprise-saltmere-claim-approval-review",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-unit-test/lean-brindlecot-plot-rent-test-plan",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "python-unit-test/standard-quillfern-coverage-waiver",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "react-component-testing/enterprise-quaymark-claims-mutation",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "react-component-testing/lean-tidewick-allotment-booking",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "react-component-testing/standard-corvane-work-order-mocks",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "react-e2e-testing/enterprise-orchardline-release-screenshots-and-smoke",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "react-e2e-testing/lean-fernlog-staging-and-pull-requests",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "react-e2e-testing/standard-copperleaf-config-auth-and-accessibility",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "read-model-design/enterprise-parcel-tracking-rebuild",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "read-model-design/lean-bike-repair-simple-read-models",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "read-model-design/standard-vet-appointments-aggregate-shaped-view",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "requirements-analysis/lean-no-frd",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "requirements-analysis/wants-and-unheard-stakeholders",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "requirements-analysis/write-frd-artifact",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "roadmap-authoring/feature-list-with-dates",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "roadmap-authoring/roadmap-before-okrs",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "roadmap-authoring/uniform-confidence-later-segments",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "skill-authoring-standards/mixed-template-guidance-file",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "skill-authoring-standards/pointer-convention",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "skill-authoring-standards/where-evals-live",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "stakeholder-mapping/fix-raci-and-grid",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "stakeholder-mapping/hospital-committee-split",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "stakeholder-mapping/write-stakeholder-map",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "story-mapping/lean-skeleton-block",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "story-mapping/must-equals-skeleton",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "story-mapping/write-story-map-artifact",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "strategy-kernel/goals-are-not-strategy",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "strategy-kernel/product-line-kernels",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "strategy-kernel/where-the-mission-went",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "strategy-kernel/write-kernel-artifact",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "subdomain-distillation/hard-is-not-core",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "subdomain-distillation/lean-classify-before-storming",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "subdomain-distillation/legacy-sensitive-generic",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "system-context-diagram/enterprise-community-solar-services-and-names",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "system-context-diagram/lean-tool-library-database-and-broker",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "system-context-diagram/standard-fleet-maintenance-sister-team-and-driver-app",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "test-fixture-design/enterprise-claimsmoor-shared-fixtures",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "test-fixture-design/lean-chairside-tenant-per-test",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "test-fixture-design/standard-orderwell-outbox-and-golden",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "test-pyramid/enterprise-harbourlight-make-the-pipeline-green",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "test-pyramid/lean-plotkeeper-skip-the-heavy-testing",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "test-pyramid/standard-ledgerleaf-sign-off-the-numbers",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "uat-plan/enterprise-acceptance-types",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "uat-plan/partner-uat-defect-bar",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "uat-plan/solo-owner-exception",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "uat-scenario/stray-bug-and-blocked-run",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "uat-scenario/technical-ac-translation",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "uat-scenario/tenant-isolation-fixtures",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "ubiquitous-language/agent-drafted-lean-language",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "ubiquitous-language/homonym-across-contexts",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "ubiquitous-language/synonym-ban-not-done",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "user-persona/fix-overclaimed-persona",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "user-persona/synthesise-interview-notes",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "user-persona/write-personas-no-research",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "user-story-writing/fix-story-hand-off-criteria",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "user-story-writing/lean-backlog-is-requirements",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "user-story-writing/split-multi-tenant-story",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "vision-statement/platform-sub-vision",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "vision-statement/positioning-is-not-vision",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "vision-statement/telling-the-vision",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "vision-statement/write-vision-artifact",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "workflow-orchestration/enterprise-ironbridge-inmemory-approval",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "workflow-orchestration/lean-kilnhouse-engine-for-two-steps",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        },
-        {
-          "name": "workflow-orchestration/standard-wayfarer-everything-rolls-back",
-          "status": "loads",
-          "error": null,
-          "previousError": null,
-          "doctor": null
-        }
-      ],
+      "commit": null,
+      "status": "skipped",
+      "reason": "clone failed: fatal: could not read Username for 'https://github.com': terminal prompts disabled",
+      "cases": [],
       "badge": {
         "file": "badges/shafibabar--sdlc-artifact-factory.svg",
         "anchor": "shafibabar--sdlc-artifact-factory",
-        "message": "loads on 2.1.337",
-        "tone": "pass",
+        "message": "not checked on 2.1.341",
+        "tone": "muted",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/shafibabar--sdlc-artifact-factory.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#shafibabar--sdlc-artifact-factory)"
       }
     },
@@ -8031,14 +6825,14 @@
       "source": "previous",
       "stars": 0,
       "description": "One profile, every harness: author rules, skills, subagents, commands and hooks once and install them into the native configuration of seventeen AI coding assistants (Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and more), behind a conformity gate and signed, reproducible releases.",
-      "commit": "df894128f9ef91fadc529158ab2d8777ea676a09",
+      "commit": "9bbe85243615e166affa67d575b7819626398a9e",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 0
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 0
         }
@@ -9396,7 +8190,7 @@
       "badge": {
         "file": "badges/ahmed-g-gad--apothem.svg",
         "anchor": "ahmed-g-gad--apothem",
-        "message": "loads on 2.1.337",
+        "message": "loads on 2.1.341",
         "tone": "pass",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/ahmed-g-gad--apothem.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#ahmed-g-gad--apothem)"
       }
@@ -9408,14 +8202,14 @@
       "source": "previous",
       "stars": 0,
       "description": "Rules, checks and graders for agent-written code",
-      "commit": "d78a17f2830190e62db4776ccc6fcc6cf35552f0",
+      "commit": "0cc4e14bb0f6e28a15bec181ab0650035f37b951",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 0
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 0
         }
@@ -9471,7 +8265,7 @@
       "badge": {
         "file": "badges/roselabs-io--pro-code.svg",
         "anchor": "roselabs-io--pro-code",
-        "message": "loads on 2.1.337",
+        "message": "loads on 2.1.341",
         "tone": "pass",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/roselabs-io--pro-code.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#roselabs-io--pro-code)"
       }
@@ -9486,11 +8280,11 @@
       "commit": "0e45377880541709fa5b6d8d81c48fca97b23673",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 1
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 1
         }
@@ -9715,11 +8509,11 @@
       "commit": "55deb11bc777c0c0108083ad6f5dff168d784a17",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 0
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 0
         }
@@ -10426,7 +9220,7 @@
       "badge": {
         "file": "badges/sabind--ponderly.svg",
         "anchor": "sabind--ponderly",
-        "message": "loads on 2.1.337",
+        "message": "loads on 2.1.341",
         "tone": "pass",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/sabind--ponderly.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#sabind--ponderly)"
       }
@@ -10441,11 +9235,11 @@
       "commit": "e8bb089d2aa4305076b394560ccde9dc28488048",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 0
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 0
         }
@@ -10571,7 +9365,7 @@
       "badge": {
         "file": "badges/animovement--animovement-agents.svg",
         "anchor": "animovement--animovement-agents",
-        "message": "loads on 2.1.337",
+        "message": "loads on 2.1.341",
         "tone": "pass",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/animovement--animovement-agents.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#animovement--animovement-agents)"
       }
@@ -10582,15 +9376,15 @@
       "ref": null,
       "source": "previous",
       "stars": 0,
-      "description": "Fundamentals-first Claude Code robotics skills: 18 advisors across arms, hands, ROS 2, mobile, legged, aerial, marine, soft, perception, safety, sim, fleet, swarm, field, medical and robot learning, plus a claude plugin eval suite",
-      "commit": "5cee37650621dbe16f21017e29e9da9c20643c75",
+      "description": "Claude Code robotics skills: 18 domain advisors plus audit, fix and preflight teams, with live source checks.",
+      "commit": "3fd30d6a308f5f4e4a1cf1aa94c7f8a16dce115e",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 0
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 0
         }
@@ -10996,7 +9790,7 @@
       "badge": {
         "file": "badges/joey114132--claude-robotics-skills.svg",
         "anchor": "joey114132--claude-robotics-skills",
-        "message": "loads on 2.1.337",
+        "message": "loads on 2.1.341",
         "tone": "pass",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/joey114132--claude-robotics-skills.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#joey114132--claude-robotics-skills)"
       }
@@ -11011,11 +9805,11 @@
       "commit": "d39cbdbe7cc99da8afd76d74360c7432f686a588",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 0
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 0
         }
@@ -11785,7 +10579,7 @@
       "badge": {
         "file": "badges/lazylines-app--vamos-plugins.svg",
         "anchor": "lazylines-app--vamos-plugins",
-        "message": "loads on 2.1.337",
+        "message": "loads on 2.1.341",
         "tone": "pass",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/lazylines-app--vamos-plugins.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#lazylines-app--vamos-plugins)"
       }
@@ -11797,14 +10591,14 @@
       "source": "previous",
       "stars": 1,
       "description": "When 'like' is not enough : collect, refine, compare, and share your perspectives with all (or none) of the nuances in your mind. On YouTube videos, for starters :)",
-      "commit": "0e684ac68c6733d83a70c023578a3bd349b69858",
+      "commit": "ba40955d2338eba9f370a47795d91c8165f23972",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 0
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 0
         }
@@ -11839,7 +10633,7 @@
       "badge": {
         "file": "badges/codewarrior-debug--perspectize.svg",
         "anchor": "codewarrior-debug--perspectize",
-        "message": "loads on 2.1.337",
+        "message": "loads on 2.1.341",
         "tone": "pass",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/codewarrior-debug--perspectize.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#codewarrior-debug--perspectize)"
       }
@@ -11854,11 +10648,11 @@
       "commit": "0e45377880541709fa5b6d8d81c48fca97b23673",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 1
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 1
         }
@@ -12082,12 +10876,12 @@
       "description": "Portable AI-assisted development kit for Claude Code: coordinator, specialist agents, skills, PRD/ticket flow, review gates and a local dashboard.",
       "commit": null,
       "status": "skipped",
-      "reason": "the repo is 204 MB, over the 200 MB cap",
+      "reason": "the repo is 208 MB, over the 200 MB cap",
       "cases": [],
       "badge": {
         "file": "badges/danielmalka--dev-harness.svg",
         "anchor": "danielmalka--dev-harness",
-        "message": "not checked on 2.1.337",
+        "message": "not checked on 2.1.341",
         "tone": "muted",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/danielmalka--dev-harness.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#danielmalka--dev-harness)"
       }
@@ -12102,11 +10896,11 @@
       "commit": "55deb11bc777c0c0108083ad6f5dff168d784a17",
       "status": "checked",
       "load": {
-        "2.1.337": {
+        "2.1.341": {
           "status": "ok",
           "failed": 0
         },
-        "2.1.336": {
+        "2.1.340": {
           "status": "ok",
           "failed": 0
         }
@@ -12813,28 +11607,46 @@
       "badge": {
         "file": "badges/freethinkingit--dev_tools.svg",
         "anchor": "freethinkingit--dev_tools",
-        "message": "loads on 2.1.337",
+        "message": "loads on 2.1.341",
         "tone": "pass",
         "markdown": "[![claude plugin eval](https://jameskomo.github.io/config-drift-checker/release-report/badges/freethinkingit--dev_tools.svg)](https://jameskomo.github.io/config-drift-checker/release-report/#freethinkingit--dev_tools)"
       }
     }
   ],
   "harness": {
-    "from": "2.1.336",
-    "to": "2.1.337",
-    "headline": "Claude Code 2.1.337 kept every built-in tool's instructions and capabilities; 1 change touches types only.",
+    "from": "2.1.337",
+    "to": "2.1.341",
+    "headline": "Claude Code 2.1.341 changed the instructions of 2 built-in tools (Agent, Bash) and removed 1 capability.",
     "counts": {
-      "instruction": 0,
-      "capability": 0,
-      "typeOnly": 1
+      "instruction": 2,
+      "capability": 1,
+      "typeOnly": 7
     },
-    "instructionTools": [],
+    "instructionTools": [
+      "Agent",
+      "Bash"
+    ],
     "capabilitiesAdded": 0,
-    "capabilitiesRemoved": 0,
+    "capabilitiesRemoved": 1,
     "toolsAdded": [],
-    "toolsRemoved": [],
-    "items": [],
-    "page": "diff/2.1.337.html"
+    "toolsRemoved": [
+      "ClaudeDesign"
+    ],
+    "items": [
+      {
+        "class": "instruction",
+        "text": "Agent: new wording for `model`"
+      },
+      {
+        "class": "instruction",
+        "text": "Bash: new wording for `run_in_background`"
+      },
+      {
+        "class": "capability",
+        "text": "tool ClaudeDesign removed"
+      }
+    ],
+    "page": "diff/2.1.341.html"
   },
   "history": [
     {
@@ -13495,6 +12307,26 @@
         "from": "2.1.336",
         "headline": "Claude Code 2.1.337 kept every built-in tool's instructions and capabilities; 1 change touches types only.",
         "page": "diff/2.1.337.html"
+      }
+    },
+    {
+      "version": "2.1.341",
+      "previous": "2.1.340",
+      "generatedAt": "2026-12-10T21:17:59.090Z",
+      "totals": {
+        "suites": 25,
+        "cases": 1340,
+        "loads": 1025,
+        "broke": 0,
+        "fixed": 0,
+        "neverLoaded": 315,
+        "fails": 0,
+        "unchecked": 0
+      },
+      "harness": {
+        "from": "2.1.337",
+        "headline": "Claude Code 2.1.341 changed the instructions of 2 built-in tools (Agent, Bash) and removed 1 capability.",
+        "page": "diff/2.1.341.html"
       }
     }
   ]

@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "source": "sdk-tools.d.ts",
+  "from": "2.1.337",
+  "to": "2.1.341",
+  "tools": {
+    "from": 44,
+    "to": 43
+  },
+  "changes": [
+    {
+      "tool": "Agent",
+      "decl": "AgentInput",
+      "side": "input",
+      "class": "instruction",
+      "kind": "description-changed",
+      "field": "model",
+      "before": "Optional model override for this agent. Takes precedence over the agent definition's model frontmatter and the configured default subagent model. If omitted, uses the agent definition's model, else the default (inherits from the parent unless a default subagent model is configured). Ignored for subagent_type: \"fork\" — forks always inherit the parent model.",
+      "after": "Optional model override for this agent. Takes precedence over the agent definition's model frontmatter and the configured default subagent model. If omitted, uses the agent definition's model, else the default (inherits from the parent unless a default subagent model is configured). Ignored for subagent_type: \"fork\" — forks always inherit the parent model. Name a costlier model than your own only when the user, or instructions such as CLAUDE.md or a skill, ask for that model.",
+      "display": "Agent.model"
+    },
+    {
+      "tool": "Bash",
+      "decl": "BashInput",
+      "side": "input",
+      "class": "instruction",
+      "kind": "description-changed",
+      "field": "run_in_background",
+      "before": "Set to true to run this command in the background. With it, `timeout` limits how long the command may run in the background before it is stopped (default 1800000 ms, max 7200000 ms).",
+      "after": "Set to true to run this command in the background. With it, `timeout` limits how long the command may run in the background before it is stopped (default 1800000 ms, max 7200000 ms). A longer `timeout` is cut to the max. If a command needs longer, say so before starting it, or run it as steps that each fit. The user can raise the longest `timeout` allowed with BASH_MAX_TIMEOUT_MS in Claude Code's environment or settings; exporting it in a shell command has no effect.",
+      "display": "Bash.run_in_background"
+    },
+    {
+      "class": "capability",
+      "kind": "tool-removed",
+      "tool": "ClaudeDesign",
+      "decl": "ClaudeDesignInput",
+      "side": "input",
+      "display": "ClaudeDesign"
+    },
+    {
+      "tool": "ClaudeDesign",
+      "decl": "ClaudeDesignOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "type-removed",
+      "display": "ClaudeDesign"
+    },
+    {
+      "tool": "Projects",
+      "decl": "ProjectsOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-added",
+      "field": "{method=project_info}.dates_notice",
+      "type": "string",
+      "optional": true,
+      "after": "",
+      "nested": 0,
+      "display": "Projects.{method=project_info}.dates_notice"
+    },
+    {
+      "tool": "Projects",
+      "decl": "ProjectsOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-added",
+      "field": "{method=project_info}.docs[].updated_at",
+      "type": "string",
+      "optional": true,
+      "after": "",
+      "nested": 0,
+      "display": "Projects.{method=project_info}.docs[].updated_at"
+    },
+    {
+      "tool": "Projects",
+      "decl": "ProjectsOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-added",
+      "field": "{method=project_read}.dates_notice",
+      "type": "string",
+      "optional": true,
+      "after": "",
+      "nested": 0,
+      "display": "Projects.{method=project_read}.dates_notice"
+    },
+    {
+      "tool": "Projects",
+      "decl": "ProjectsOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-added",
+      "field": "{method=project_read}.updated_at",
+      "type": "string",
+      "optional": true,
+      "after": "",
+      "nested": 0,
+      "display": "Projects.{method=project_read}.updated_at"
+    },
+    {
+      "tool": "Projects",
+      "decl": "ProjectsOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-added",
+      "field": "{method=project_search}.hits[].updated_at",
+      "type": "string",
+      "optional": true,
+      "after": "",
+      "nested": 0,
+      "display": "Projects.{method=project_search}.hits[].updated_at"
+    },
+    {
+      "tool": "ReadMcpResourceDir",
+      "decl": "ReadMcpResourceDirOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-added",
+      "field": "leftOut",
+      "type": "number",
+      "optional": true,
+      "after": "How many more children the directory has than are listed",
+      "nested": 0,
+      "display": "ReadMcpResourceDir.leftOut"
+    }
+  ],
+  "summary": {
+    "from": "2.1.337",
+    "to": "2.1.341",
+    "headline": "Claude Code 2.1.341 changed the instructions of 2 built-in tools (Agent, Bash) and removed 1 capability.",
+    "counts": {
+      "instruction": 2,
+      "capability": 1,
+      "typeOnly": 7
+    },
+    "instructionTools": [
+      "Agent",
+      "Bash"
+    ],
+    "capabilitiesAdded": 0,
+    "capabilitiesRemoved": 1,
+    "toolsAdded": [],
+    "toolsRemoved": [
+      "ClaudeDesign"
+    ],
+    "items": [
+      {
+        "class": "instruction",
+        "text": "Agent: new wording for `model`"
+      },
+      {
+        "class": "instruction",
+        "text": "Bash: new wording for `run_in_background`"
+      },
+      {
+        "class": "capability",
+        "text": "tool ClaudeDesign removed"
+      }
+    ]
+  }
+}
