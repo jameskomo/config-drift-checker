@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "source": "sdk-tools.d.ts",
+  "from": "2.1.341",
+  "to": "2.1.346",
+  "tools": {
+    "from": 43,
+    "to": 43
+  },
+  "changes": [
+    {
+      "tool": "Artifact",
+      "decl": "ArtifactInput",
+      "side": "input",
+      "class": "instruction",
+      "kind": "description-changed",
+      "field": "title",
+      "before": "Title for the artifact — the name shown in the browser tab and gallery. A short, distinctive noun-phrase name — not a generic label, a summary, or a name with an appended explainer. Prefer a <title> tag at the top of the HTML itself; this parameter fills in only when the file lacks one in the first 8KB of the file, and never overrides the tag. HTML publishes only — Markdown pages keep their filename identity. Content always comes from file_path — there is no inline content parameter.",
+      "after": "Title for the artifact — the name shown in the browser tab and gallery. A short, distinctive noun-phrase name, in sentence case unless the user gave it — not a generic label, a summary, or a name with an appended explainer. Prefer a <title> tag at the top of the HTML itself; this parameter fills in only when the file lacks one in the first 8KB of the file, and never overrides the tag. HTML publishes only — Markdown pages keep their filename identity. Content always comes from file_path — there is no inline content parameter.",
+      "display": "Artifact.title"
+    },
+    {
+      "tool": "Bash",
+      "decl": "BashInput",
+      "side": "input",
+      "class": "instruction",
+      "kind": "description-changed",
+      "field": "run_in_background",
+      "before": "Set to true to run this command in the background. With it, `timeout` limits how long the command may run in the background before it is stopped (default 1800000 ms, max 7200000 ms). A longer `timeout` is cut to the max. If a command needs longer, say so before starting it, or run it as steps that each fit. The user can raise the longest `timeout` allowed with BASH_MAX_TIMEOUT_MS in Claude Code's environment or settings; exporting it in a shell command has no effect.",
+      "after": "Set to true to run this command in the background. With it, `timeout` limits how long the command may run in the background before it is stopped (default 1800000 ms, max 7200000 ms). If a command needs longer, split it or first tell the user, who can raise the max with BASH_MAX_TIMEOUT_MS.",
+      "display": "Bash.run_in_background"
+    },
+    {
+      "tool": "ExitWorktree",
+      "decl": "ExitWorktreeInput",
+      "side": "input",
+      "class": "instruction",
+      "kind": "description-changed",
+      "field": "action",
+      "before": "\"keep\" leaves the worktree and branch on disk; \"remove\" deletes the worktree and, unless a hook made it or git refuses, its branch.",
+      "after": "\"keep\" leaves the worktree and branch on disk; \"remove\" deletes the worktree and, unless a hook made it or git refuses, its branch; the result says if the branch could not be deleted.",
+      "display": "ExitWorktree.action"
+    },
+    {
+      "tool": "Grep",
+      "decl": "GrepInput",
+      "side": "input",
+      "class": "instruction",
+      "kind": "description-changed",
+      "field": "glob",
+      "before": "Glob pattern to filter files (e.g. \"*.js\", \"*.{ts,tsx}\") - maps to rg --glob",
+      "after": "Glob pattern to filter files (e.g. \"*.js\", \"*.{ts,tsx}\") - maps to rg --glob. Spaces, and commas outside braces, separate patterns: write ? for one in a name.",
+      "display": "Grep.glob"
+    },
+    {
+      "tool": "Grep",
+      "decl": "GrepInput",
+      "side": "input",
+      "class": "instruction",
+      "kind": "description-changed",
+      "field": "output_mode",
+      "before": "Output mode: \"content\" shows matching lines (supports -A/-B/-C context, -n line numbers, head_limit), \"files_with_matches\" shows file paths (supports head_limit), \"count\" shows match counts (supports head_limit). Defaults to \"files_with_matches\".",
+      "after": "Output mode: \"content\" shows matching lines (supports -A/-B/-C context, -n line numbers, head_limit), \"files_with_matches\" shows file paths (supports head_limit), \"count\" shows matching lines per file, or matches if a multiline pattern can match a line break (supports head_limit). Defaults to \"files_with_matches\".",
+      "display": "Grep.output_mode"
+    },
+    {
+      "tool": "Monitor",
+      "decl": "MonitorOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-added",
+      "field": "endsWithFinalResponse",
+      "type": "true",
+      "optional": true,
+      "after": "True when the monitor is stopped at its caller's final response (a synchronous subagent's), so no event can follow that.",
+      "nested": 0,
+      "display": "Monitor.endsWithFinalResponse"
+    },
+    {
+      "tool": "Read",
+      "decl": "FileReadOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-added",
+      "field": "{type=notebook}.file.part",
+      "type": "object",
+      "optional": true,
+      "after": "Set where cells holds only some of the notebook. firstCell counts from 1.",
+      "nested": 2,
+      "display": "Read.{type=notebook}.file.part"
+    },
+    {
+      "tool": "Read",
+      "decl": "FileReadOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-added",
+      "field": "{type=text}.file.notText",
+      "type": "\"utf16be\" | \"utf32le\" | \"not_utf8\" | \"nul\" | \"utf16le_odd_length\"",
+      "optional": true,
+      "after": "Set when Edit and Write would refuse the file: it starts with the UTF-16 big-endian byte-order mark (utf16be) or the UTF-32 little-endian one (utf32le), is not valid UTF-8 (not_utf8), has NUL bytes in its first 8 KB (nul), or starts with the UTF-16LE byte-order mark with an odd number of bytes (utf16le_odd_length). Never set for files of 10 MB or more, which Read does not check.",
+      "nested": 0,
+      "display": "Read.{type=text}.file.notText"
+    }
+  ],
+  "summary": {
+    "from": "2.1.341",
+    "to": "2.1.346",
+    "headline": "Claude Code 2.1.346 changed the instructions of 4 built-in tools (Artifact, Bash, ExitWorktree, Grep).",
+    "counts": {
+      "instruction": 5,
+      "capability": 0,
+      "typeOnly": 3
+    },
+    "instructionTools": [
+      "Artifact",
+      "Bash",
+      "ExitWorktree",
+      "Grep"
+    ],
+    "capabilitiesAdded": 0,
+    "capabilitiesRemoved": 0,
+    "toolsAdded": [],
+    "toolsRemoved": [],
+    "items": [
+      {
+        "class": "instruction",
+        "text": "Artifact: new wording for `title`"
+      },
+      {
+        "class": "instruction",
+        "text": "Bash: new wording for `run_in_background`"
+      },
+      {
+        "class": "instruction",
+        "text": "ExitWorktree: new wording for `action`"
+      },
+      {
+        "class": "instruction",
+        "text": "Grep: new wording for `glob`"
+      },
+      {
+        "class": "instruction",
+        "text": "Grep: new wording for `output_mode`"
+      }
+    ]
+  }
+}
