@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "source": "sdk-tools.d.ts",
+  "from": "2.1.346",
+  "to": "2.1.347",
+  "tools": {
+    "from": 43,
+    "to": 42
+  },
+  "changes": [
+    {
+      "tool": "Artifact",
+      "decl": "ArtifactInput",
+      "side": "input",
+      "class": "instruction",
+      "kind": "description-changed",
+      "field": "action",
+      "before": "Omit (or 'publish') to publish file_path. 'list' enumerates artifacts — the user's own by default, see `scope`; only `limit`, `scope` and `page_token` may accompany it. 'read' returns the content of the published artifact at `url` (raw HTML for the user's own; an isolated summary, steered by the optional `prompt`, for one someone else owns, though a page published in this session's own Slack channel can come back in full as untrusted content) — see **Calls**. 'watch', 'unwatch', and 'status' manage live-update subscriptions through which a session keeps track of new versions of an artifact published elsewhere, and those aren't available in this session: 'watch' only reports that — this session does not keep track of new versions — and 'status' lists this session's artifact watches (pass `url` to check one). 'upload_asset' adds one local media, PDF, font, or text file to an existing artifact — pass `url` and `file_path` (or `file_paths` for several in one call). 'list_assets' lists the files in an artifact's asset store (pass `url`; `after` continues a listing), 'read_asset' saves one of them to a local file named by its id (pass `url` and `asset_id`, optionally `out_dir`), and 'delete_asset' permanently removes one (pass `url` and `asset_id`). See **Artifact assets** above. 'pin' adds the artifact at `url` to the user's pinned list in their claude.ai sidebar and 'unpin' removes it (nothing else may accompany either) — private to the user, reversible, and no change to who can see the artifact.",
+      "after": "Omit (or 'publish') to publish file_path. 'list' enumerates artifacts — the user's own by default, see `scope`; only `limit`, `scope`, `search` and `page_token` may accompany it. 'read' returns the content of the published artifact at `url` (raw HTML for the user's own; an isolated summary, steered by the optional `prompt`, for one someone else owns, though a page published in this session's own Slack channel can come back in full as untrusted content) — see **Calls**. 'watch', 'unwatch', and 'status' manage live-update subscriptions through which a session keeps track of new versions of an artifact published elsewhere, and those aren't available in this session: 'watch' only reports that — this session does not keep track of new versions — and 'status' lists this session's artifact watches (pass `url` to check one). 'upload_asset' adds one local media, PDF, font, or text file to an existing artifact — pass `url` and `file_path` (or `file_paths` for several in one call). 'list_assets' lists the files in an artifact's asset store (pass `url`; `after` continues a listing), 'read_asset' saves one of them to a local file named by its id (pass `url` and `asset_id`, optionally `out_dir`), and 'delete_asset' permanently removes one (pass `url` and `asset_id`). See **Artifact assets** above. 'pin' adds the artifact at `url` to the user's pinned list in their claude.ai sidebar and 'unpin' removes it (nothing else may accompany either) — private to the user, reversible, and no change to who can see the artifact.",
+      "display": "Artifact.action"
+    },
+    {
+      "tool": "Projects",
+      "decl": "ProjectsInput",
+      "side": "input",
+      "class": "instruction",
+      "kind": "description-changed",
+      "field": "local_path",
+      "before": "project_write: a file inside the working directory to upload. The tool reads, encodes, and uploads directly — contents never enter your context. Mutually exclusive with content.",
+      "after": "project_write: a file to upload. The tool reads, encodes, and uploads directly — contents never enter your context. Mutually exclusive with content.",
+      "display": "Projects.local_path"
+    },
+    {
+      "tool": "Artifact",
+      "decl": "ArtifactInput",
+      "side": "input",
+      "class": "capability",
+      "kind": "field-added",
+      "field": "search",
+      "type": "string",
+      "optional": true,
+      "after": "list only: words to look for. Returns the artifacts whose title has all of them and, where this account can search text, those whose text matches. The default `scope` is then 'all'. Not with `page_token`.",
+      "nested": 0,
+      "display": "Artifact.search"
+    },
+    {
+      "class": "capability",
+      "kind": "tool-removed",
+      "tool": "SendFeedback",
+      "decl": "SendFeedbackInput",
+      "side": "input",
+      "display": "SendFeedback"
+    },
+    {
+      "tool": "Artifact",
+      "decl": "ArtifactOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-added",
+      "field": "{folder_audience=others|unknown}.created_this_turn",
+      "type": "true",
+      "optional": true,
+      "after": "",
+      "nested": 0,
+      "display": "Artifact.{folder_audience=others|unknown}.created_this_turn"
+    },
+    {
+      "tool": "Artifact",
+      "decl": "ArtifactOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-added",
+      "field": "{scope=shared|all}.search",
+      "type": "object",
+      "optional": true,
+      "after": "",
+      "nested": 2,
+      "display": "Artifact.{scope=shared|all}.search"
+    },
+    {
+      "tool": "SendFeedback",
+      "decl": "SendFeedbackOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "type-removed",
+      "display": "SendFeedback"
+    }
+  ],
+  "summary": {
+    "from": "2.1.346",
+    "to": "2.1.347",
+    "headline": "Claude Code 2.1.347 changed the instructions of 2 built-in tools (Artifact, Projects), added 1 capability and removed 1 capability.",
+    "counts": {
+      "instruction": 2,
+      "capability": 2,
+      "typeOnly": 3
+    },
+    "instructionTools": [
+      "Artifact",
+      "Projects"
+    ],
+    "capabilitiesAdded": 1,
+    "capabilitiesRemoved": 1,
+    "toolsAdded": [],
+    "toolsRemoved": [
+      "SendFeedback"
+    ],
+    "items": [
+      {
+        "class": "instruction",
+        "text": "Artifact: new wording for `action`"
+      },
+      {
+        "class": "instruction",
+        "text": "Projects: new wording for `local_path`"
+      },
+      {
+        "class": "capability",
+        "text": "Artifact: new parameter `search`"
+      },
+      {
+        "class": "capability",
+        "text": "tool SendFeedback removed"
+      }
+    ]
+  }
+}
