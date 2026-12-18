@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "source": "sdk-tools.d.ts",
+  "from": "2.1.351",
+  "to": "2.1.352",
+  "tools": {
+    "from": 42,
+    "to": 42
+  },
+  "changes": [
+    {
+      "tool": "ScheduleWakeup",
+      "decl": "ScheduleWakeupInput",
+      "side": "input",
+      "class": "instruction",
+      "kind": "description-changed",
+      "field": "prompt",
+      "before": "The /loop input to fire on wake-up. Pass the same /loop input verbatim each turn so the next firing re-enters the skill and continues the loop. For autonomous /loop (no user prompt), pass the literal sentinel `<<autonomous-loop-dynamic>>` instead (the dynamic-pacing variant, not the CronCreate-mode `<<autonomous-loop>>`). Required unless `stop` is true.",
+      "after": "The /loop input to fire on wake-up, exactly as /loop's instructions or the latest loop reminder gives it. Required unless `stop` is true.",
+      "display": "ScheduleWakeup.prompt"
+    },
+    {
+      "tool": "ReportFindings",
+      "decl": "ReportFindingsInput",
+      "side": "input",
+      "class": "capability",
+      "kind": "field-added",
+      "field": "findings[].branch",
+      "type": "string",
+      "optional": true,
+      "after": "Set ONLY when the review instructions ask for it",
+      "nested": 0,
+      "display": "ReportFindings.findings[].branch"
+    },
+    {
+      "tool": "ExitPlanMode",
+      "decl": "ExitPlanModeOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-added",
+      "field": "reportsToCaller",
+      "type": "boolean",
+      "optional": true,
+      "after": "True for a subagent: its caller sees only its final report, so the report has to hold the plan",
+      "nested": 0,
+      "display": "ExitPlanMode.reportsToCaller"
+    },
+    {
+      "tool": "ReadNotifications",
+      "decl": "ReadNotificationsOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "description-changed",
+      "field": "notifications[].content",
+      "before": "Verbatim notification body.",
+      "after": "The notification body.",
+      "display": "ReadNotifications.notifications[].content"
+    },
+    {
+      "tool": "ReportFindings",
+      "decl": "ReportFindingsOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-added",
+      "field": "findings[].branch",
+      "type": "string",
+      "optional": true,
+      "after": "Set ONLY when the review instructions ask for it",
+      "nested": 0,
+      "display": "ReportFindings.findings[].branch"
+    },
+    {
+      "tool": "ScheduleWakeup",
+      "decl": "ScheduleWakeupOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-added",
+      "field": "endsTurnWhenAlone",
+      "type": "boolean",
+      "optional": true,
+      "after": "True when the turn ends after this call, if it was the model's only tool call",
+      "nested": 0,
+      "display": "ScheduleWakeup.endsTurnWhenAlone"
+    }
+  ],
+  "summary": {
+    "from": "2.1.351",
+    "to": "2.1.352",
+    "headline": "Claude Code 2.1.352 changed the instructions of 2 built-in tools (ReportFindings, ScheduleWakeup) and added 1 capability.",
+    "counts": {
+      "instruction": 1,
+      "capability": 1,
+      "typeOnly": 4
+    },
+    "instructionTools": [
+      "ReportFindings",
+      "ScheduleWakeup"
+    ],
+    "capabilitiesAdded": 1,
+    "capabilitiesRemoved": 0,
+    "toolsAdded": [],
+    "toolsRemoved": [],
+    "items": [
+      {
+        "class": "instruction",
+        "text": "ScheduleWakeup: new wording for `prompt`"
+      },
+      {
+        "class": "capability",
+        "text": "ReportFindings: new parameter `findings[].branch`"
+      }
+    ]
+  }
+}
