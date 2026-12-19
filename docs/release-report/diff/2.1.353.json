@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "source": "sdk-tools.d.ts",
+  "from": "2.1.352",
+  "to": "2.1.353",
+  "tools": {
+    "from": 42,
+    "to": 42
+  },
+  "changes": [
+    {
+      "tool": "Artifact",
+      "decl": "ArtifactInput",
+      "side": "input",
+      "class": "capability",
+      "kind": "field-added",
+      "field": "origin",
+      "type": "\"person\"",
+      "optional": true,
+      "after": "upload_asset only: set to \"person\" when the file, or every file in `file_paths`, is one the person attached or shared, even if you cut, converted or re-encoded it. Leave it out otherwise.",
+      "nested": 0,
+      "display": "Artifact.origin"
+    },
+    {
+      "tool": "TaskUpdate",
+      "decl": "TaskUpdateOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-added",
+      "field": "openBlockers",
+      "type": "string[]",
+      "optional": true,
+      "after": "With agent teams on, the IDs of unfinished tasks that block the task this call assigned or started",
+      "nested": 0,
+      "display": "TaskUpdate.openBlockers"
+    }
+  ],
+  "summary": {
+    "from": "2.1.352",
+    "to": "2.1.353",
+    "headline": "Claude Code 2.1.353 changed the instructions of 1 built-in tool (Artifact) and added 1 capability.",
+    "counts": {
+      "instruction": 0,
+      "capability": 1,
+      "typeOnly": 1
+    },
+    "instructionTools": [
+      "Artifact"
+    ],
+    "capabilitiesAdded": 1,
+    "capabilitiesRemoved": 0,
+    "toolsAdded": [],
+    "toolsRemoved": [],
+    "items": [
+      {
+        "class": "capability",
+        "text": "Artifact: new parameter `origin`"
+      }
+    ]
+  }
+}
