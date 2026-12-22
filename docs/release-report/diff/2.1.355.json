@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "source": "sdk-tools.d.ts",
+  "from": "2.1.353",
+  "to": "2.1.355",
+  "tools": {
+    "from": 42,
+    "to": 42
+  },
+  "changes": [
+    {
+      "tool": "Glob",
+      "decl": "GlobOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-added",
+      "field": "stoppedByMessage",
+      "type": "boolean",
+      "optional": true,
+      "after": "True, along with timedOut, when a new message stopped the search. Absent otherwise.",
+      "nested": 0,
+      "display": "Glob.stoppedByMessage"
+    },
+    {
+      "tool": "Glob",
+      "decl": "GlobOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "description-changed",
+      "field": "timedOut",
+      "before": "True when the time limit stopped the search after these paths were read, so more matches may exist. Absent otherwise.",
+      "after": "True when the time limit or an interruption stopped the search after these paths were read, so more matches may exist. Absent otherwise.",
+      "display": "Glob.timedOut"
+    },
+    {
+      "tool": "Grep",
+      "decl": "GrepOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-added",
+      "field": "stoppedByMessage",
+      "type": "boolean",
+      "optional": true,
+      "after": "True, along with timedOut, when a new message stopped the search. Absent otherwise.",
+      "nested": 0,
+      "display": "Grep.stoppedByMessage"
+    },
+    {
+      "tool": "ScheduleWakeup",
+      "decl": "ScheduleWakeupOutput",
+      "side": "output",
+      "class": "type-only",
+      "kind": "field-added",
+      "field": "outsideLoop",
+      "type": "boolean",
+      "optional": true,
+      "after": "True when the wakeup that this call set or cancelled belongs to no loop, judged by its prompt",
+      "nested": 0,
+      "display": "ScheduleWakeup.outsideLoop"
+    }
+  ],
+  "summary": {
+    "from": "2.1.353",
+    "to": "2.1.355",
+    "headline": "Claude Code 2.1.355 kept every built-in tool's instructions and capabilities; 4 changes touch types only.",
+    "counts": {
+      "instruction": 0,
+      "capability": 0,
+      "typeOnly": 4
+    },
+    "instructionTools": [],
+    "capabilitiesAdded": 0,
+    "capabilitiesRemoved": 0,
+    "toolsAdded": [],
+    "toolsRemoved": [],
+    "items": []
+  }
+}
